@@ -1,0 +1,153 @@
+module
+
+public import TailProof.Choice.Joint
+
+/-!
+# Finite support in finitely many rows
+
+Extend the cofinite independent family to a basis. There are only finitely many
+fundamental circuits, and all entries outside their union are coloops.
+-/
+
+@[expose] public noncomputable section
+
+open Set
+
+namespace TailProof
+
+variable {I K L : Type*} [Field K] [Field L] [Algebra K L]
+
+/-- Pull back to the labels so two equal values are still separate elements. -/
+abbrev labelled (K : Type*) [Field K] [Algebra K L] (z : I → L) :=
+  (AlgebraicIndependent.matroid K L).comap z
+
+theorem labelledIndependent {z : I → L} {A : Set I} :
+    (labelled K z).Indep A ↔ AlgebraicIndepOn K z A := by
+  rw [labelled, Matroid.comap_indep_iff, AlgebraicIndependent.matroid_indep_iff]
+  constructor
+  · rintro ⟨h, hi⟩
+    exact (algebraicIndependent_image hi).mpr h
+  · intro h
+    have hi : InjOn z A := injOn_iff_injective.mpr h.injective
+    exact ⟨(algebraicIndependent_image hi).mp h, hi⟩
+
+theorem labelledClosure {z : I → L} {A : Set I} {i : I} :
+    i ∈ (labelled K z).closure A ↔ IsAlgebraic (IntermediateField.adjoin K (z '' A)) (z i) := by
+  rw [labelled, Matroid.comap_closure_eq, mem_preimage, AlgebraicIndependent.matroid_closure_eq,
+    SetLike.mem_coe, Subalgebra.mem_algebraicClosure, IntermediateField.isAlgebraic_adjoin_iff]
+
+/-- Outside the support, independence holds even over the field generated
+by *all* supported values, including the dependent ones. -/
+theorem independentOutside {z : I → L} {A : Set I} (ha : Aᶜ ⊆ (labelled K z).coloops) :
+    AlgebraicIndepOn (IntermediateField.adjoin K (z '' A)) z Aᶜ := by
+  rw [← labelledIndependent, Matroid.indep_iff_forall_notMem_closure_sdiff (by simp [labelled])]
+  intro i hi he
+  have hv : i ∈ (labelled K z).closure (A ∪ (Aᶜ \ {i})) := by
+    rw [labelledClosure, image_union, ← IntermediateField.adjoin_adjoin_left]
+    rw [labelledClosure] at he
+    exact he
+  have hc : (labelled K z).IsColoop i := ha hi
+  rcases hc.mem_of_mem_closure hv with h | h
+  · exact hi h
+  · exact h.2 rfl
+
+theorem finiteCircuitSupport {N : Matroid I} [N.Finitary]
+    {D : Set I} (hd : D.Finite) (h : N.Indep Dᶜ) :
+    ∃ A : Set I, A.Finite ∧ Aᶜ ⊆ N.coloops := by
+  obtain ⟨B, hB, hsub⟩ := h.exists_isBase_superset
+  have hx : (N.E \ B).Finite := hd.subset fun i hi => by
+    by_contra hn
+    exact hi.2 (hsub hn)
+  let A := ⋃ i ∈ N.E \ B, N.fundCircuit i B
+  have hA : A.Finite := hx.biUnion fun i hi => (hB.fundCircuit_isCircuit hi.1 hi.2).finite
+  refine ⟨D ∪ A, hd.union hA, ?_⟩
+  intro i hi
+  have hbi : i ∈ B := hsub (fun hd => hi (.inl hd))
+  apply (hB.isColoop_iff_forall_notMem_fundCircuit hbi).mpr
+  exact fun x hx hix => hi (.inr (mem_iUnion₂.mpr ⟨x, hx, hix⟩))
+
+
+theorem rankOutside {N : Matroid I} (hu : N.E = univ) {A : Set I}
+    (ha : Aᶜ ⊆ N.coloops) {B : Set I} (hd : Disjoint A B) :
+    N.eRk (A ∪ B) = N.eRk A + B.encard := by
+  obtain ⟨C, hC⟩ := N.exists_isBasis A (by simp [hu])
+  have hb : B ⊆ N.coloops := fun x hx => ha (fun h => disjoint_left.mp hd h hx)
+  have hbi := N.coloops_indep.subset hb
+  have hi := (Matroid.union_indep_iff_indep_of_subset_coloops hb).mpr hC.indep
+  rw [(hC.union_isBasis_union hbi.isBasis_self hi).eRk_eq_encard, hC.eRk_eq_encard,
+    encard_union_eq (hd.mono_left hC.subset)]
+
+theorem maximalDeficiency {N : Matroid I} (hu : N.E = univ) {A : Set I}
+    (hf : A.Finite) (ha : Aᶜ ⊆ N.coloops) (T : Set I) :
+    T.encard - N.eRk T ≤ A.encard - N.eRk A := by
+  apply tsub_le_iff_right.mpr
+  apply (ENat.add_le_add_iff_right (hf.sdiff (t := T)).encard_lt_top.ne).mp
+  calc
+    _ = (A ∪ T).encard := by
+      rw [← encard_union_eq disjoint_sdiff_right, union_sdiff_self, union_comm]
+    _ = (A.encard - N.eRk A) + N.eRk (A ∪ T) := by
+      have h : A ∪ T = A ∪ (T \ A) := by rw [union_sdiff_self]
+      rw [h, encard_union_eq disjoint_sdiff_right, rankOutside hu ha disjoint_sdiff_right,
+        ← add_assoc, tsub_add_cancel_of_le (N.eRk_le_encard A)]
+    _ ≤ _ := by
+      rw [add_assoc]
+      apply add_le_add_right
+      have h : A ∪ T = T ∪ (A \ T) := by rw [union_sdiff_self, union_comm]
+      rw [h]
+      exact N.eRk_union_le_eRk_add_encard _ _
+
+theorem boundDeficiency {N : Matroid I} {D : Set I} (hd : N.Indep Dᶜ) (T : Set I) :
+    T.encard - N.eRk T ≤ D.encard := by
+  apply tsub_le_iff_right.mpr
+  have h := (hd.subset (show T \ D ⊆ Dᶜ from fun _ hx => hx.2)).encard_le_eRk_of_subset
+    (show T \ D ⊆ T from sdiff_subset)
+  calc
+    T.encard = (T \ D).encard + (T ∩ D).encard := (encard_sdiff_add_encard_inter T D).symm
+    _ ≤ N.eRk T + D.encard := add_le_add h (encard_mono inter_subset_right)
+    _ = _ := add_comm _ _
+
+/-- The labelled logarithms in any specified finite set of rows. -/
+def rowLogs (rows : Finset J) (p : rows × ℕ) : ℂ := Y p.1.val p.2
+
+/-- Deficiency is bounded by the number of rows and is maximized on a finite set
+supporting every circuit. Off that set we have full rank increase and independence
+over the field generated by the supported values. -/
+theorem support {exc : J → Option ℕ}
+    (h : AlgebraicIndependent K0 (fun p : Kept exc => (Y p.val.1 p.val.2 : ℂ)))
+    (rows : Finset J) :
+    let N := labelled K0 (rowLogs rows)
+    ∃ A : Set (rows × ℕ), A.Finite ∧
+      (∀ T : Set (rows × ℕ), T.Finite → T.encard - N.eRk T ≤ A.encard - N.eRk A) ∧
+      A.encard - N.eRk A ≤ rows.card ∧
+      (∀ B, Disjoint A B → N.eRk (A ∪ B) = N.eRk A + B.encard) ∧
+      AlgebraicIndepOn (IntermediateField.adjoin K0 (rowLogs rows '' A)) (rowLogs rows) Aᶜ ∧
+      ∀ C, N.IsCircuit C → C ⊆ A := by
+  intro N
+  let D : Set (rows × ℕ) := {p | exc p.1.val = some p.2}
+  have hi : InjOn Prod.fst D := by
+    intro p hp q hq hpq
+    have hp' : exc p.1.val = some p.2 := hp
+    have hq' : exc q.1.val = some q.2 := hq
+    rw [hpq, hq'] at hp'
+    exact Prod.ext hpq (Option.some.inj hp'.symm)
+  have hf : D.Finite := (toFinite (Prod.fst '' D)).of_finite_image hi
+  have hb : D.encard ≤ rows.card := by
+    rw [← hi.encard_image]
+    have hl := encard_mono (subset_univ (Prod.fst '' D))
+    simpa using hl
+  let f : ↥(Dᶜ) → Kept exc := fun p => ⟨(p.val.1.val, p.val.2), p.property⟩
+  have hfi : Function.Injective f := by
+    intro p q hpq
+    have he : (p.val.1.val, p.val.2) = (q.val.1.val, q.val.2) := congrArg Subtype.val hpq
+    obtain ⟨e₁, e₂⟩ := Prod.mk.inj he
+    exact Subtype.ext (Prod.ext (Subtype.ext e₁) e₂)
+  have hd : N.Indep Dᶜ := labelledIndependent.mpr (h.comp f hfi)
+  obtain ⟨A, hA, ha⟩ := finiteCircuitSupport hf hd
+  have hu : N.E = univ := by simp [N, labelled]
+  refine ⟨A, hA, fun T _ => maximalDeficiency hu hA ha T,
+    (boundDeficiency hd A).trans hb, fun B hb => rankOutside hu ha hb,
+    independentOutside ha, ?_⟩
+  intro C hc i hi
+  by_contra hn
+  exact (show N.IsColoop i from ha hn).notMem_isCircuit hc hi
+end TailProof

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "TailsReview.Challenge",
+  "solution_module": "TailsReview.Solution",
+  "theorem_names": [
+    "TailsReview.joint_tails"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

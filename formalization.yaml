@@ -1,0 +1,62 @@
+version: v0.4
+project:
+  name: Joint algebraic independence of rounded-power products and logarithmic tails
+  description: >-
+    For products formed from normalized integer parts of powers of a quadratic unit,
+    the proof retains every representative product and all logarithmic tails except
+    at most one per row, with one choice working simultaneously across all rows.
+  authors:
+    - Yuri Odagiri
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J85"]
+sources:
+  - title: Joint algebraic independence of rounded-power products and logarithmic tails
+    authors: [YURI ODAGIRI]
+    type: paper
+    relationship: formalizes
+    location: "Theorem 1.1 in paper/main.pdf, joint independence over the algebraic numbers"
+    note: "The accompanying preprint and Lean proofs were developed together."
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.35.0, Lake and mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679"
+  notes: >-
+    OpenAI Codex developed the Lean proofs and assisted with the mathematical arguments
+    and the English manuscript.
+review:
+  status: unchecked
+  notes: "The repository includes checks for the stated types, direct proof dependencies and transitive axioms."
+alignment:
+  statements:
+    - source: >-
+        One simultaneous choice of at most one logarithm to omit from each row,
+        with joint algebraic independence of all representatives and all surviving
+        logarithms over the algebraic numbers
+      lean: TailsReview.joint_tails
+      module: TailsReview.Solution
+      status: proved
+status:
+  scope: >-
+    The comparison concerns the explicit joint indexed family in Theorem 1.1.
+    Separate checks cover the perturbation field, the exceptional times and the finite
+    support of minimal dependencies. The comparison specification is isolated from
+    the proof and the checks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: TailsReview.joint_tails
+      file: TailsReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+related_formalizations:
+  - id: "https://github.com/ixixi/relative-subspace-approximation/tree/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280"
+    relationship: builds-on
+    note: "The companion library proves separation of the perturbation field from the curve-period field."
+  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
+    relationship: builds-on
+    note: "The companion library supplies a port of the curve-period and logarithm results."

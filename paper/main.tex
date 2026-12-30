@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[margin=27mm]{geometry}
+\definecolor{ink}{HTML}{16476B}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newcommand{\PaperTitle}{Joint algebraic independence of rounded-power products and logarithmic tails}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={YURI ODAGIRI},pdfsubject={Preprint}}
+\title{\bfseries \PaperTitle}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 31 December 2026}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\linkup}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/#1}{#2}}
+\raggedbottom
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+For $\gamma=(3+\sqrt5)/2$ consider the products
+$M_m=\prod_{j\ge0}(\lfloor\gamma^{m5^j}\rfloor/\gamma^{m5^j})$.
+At least one of the pairs $(M_1,\log M_1)$ and $(M_5,\log M_5)$
+is algebraically independent. More generally one may keep every
+$M_d$ with $5\nmid d$ and all but at most one logarithm from each row
+$(\log M_{d5^r})_{r\ge0}$ in a single algebraically independent family.
+For any $s$ distinct rows, the products and logarithms taken at the
+same time have transcendence degree $2s$ at all but at most $s$ times.
+The proof uses a logarithm theorem and a separation theorem for the
+field of curve periods. A finite shift along a Mahler orbit and
+a quadratic norm estimate prove independence of the representative
+products without either input.
+\end{abstract}
+
+\section{A pair and a simultaneous choice}\label{sec:main}
+Write $k=\kk\subset\C$, $\varphi=(1+\sqrt5)/2$, $\gamma=\varphi^2$,
+$\alpha=\gamma^{-1}$ and $\N=\{0,1,\ldots\}$. Put
+\[
+ B_m=\lfloor\gamma^m\rfloor,\qquad
+ a_m=B_m\gamma^{-m},\qquad M_m=\prod_{j\ge0}a_{m5^j}
+ \quad (m\ge1).
+\]
+Can a product of this form be algebraically independent of its own
+real logarithm? We show that at least one of
+$(M_1,\log M_1)$ and $(M_5,\log M_5)$ is algebraically independent
+over $k$. The four entries together are dependent, since $M_1=a_1M_5$.
+Our proof leaves open which pair succeeds.
+
+Let $I=\{d\in\N:d\ge1,\ 5\nmid d\}$. Arrange the products and logarithms in
+rows indexed by $d\in I$, with time $r\in\N$,
+\[
+ X_{d,r}=M_{d5^r},\qquad Y_{d,r}=\log X_{d,r}.
+\]
+In each row the products are nonzero algebraic multiples of the representative
+$M_d$. We want to keep \emph{all} representatives. The question is
+which logarithms can be adjoined at the same time.
+
+Set $K_0=k(M_d:d\in I)$. We use the curve-period field $\PP$
+of \cite{Per}. It is generated over $k$ by iterated integrals along
+piecewise $C^1$ paths with algebraic endpoints. Both the smooth affine
+curves and the regular algebraic one-forms on them are defined over $k$.
+We use two facts.
+\begin{itemize}
+\item[(L)] A rationally linearly independent family of complex numbers
+with algebraic exponentials is algebraically independent over $k$
+\cite{Log}.
+\item[(S)] The map $\PP\otimes_k K_0\to\C$ given by multiplication
+is injective. Section~\ref{sec:bridge} derives this from the separation
+theorem of the companion paper \cite{Comp}.
+\end{itemize}
+
+\begin{theorem}[Joint tails]\label{thm:joint}
+There exist sets $D_d\subseteq\N$ of size at
+most one, chosen simultaneously for all $d\in I$, such that
+\[
+ (M_d)_{d\in I}\quad\text{and}\quad
+ (Y_{d,r})_{d\in I,\ r\notin D_d}
+\]
+together form an algebraically independent indexed family over $k$.
+The retained logarithms are algebraically independent over $K_0$.
+The same choice can ensure their algebraic independence over
+the perturbation field $E$ of \cite{Comp}.
+\end{theorem}
+\begin{corollary}\label{cor:time}
+For distinct $d_1,\ldots,d_s\in I$, at most $s$ times $r\in\N$
+fail to satisfy
+\[
+ \trdeg_k k(X_{d_i,r},Y_{d_i,r}:1\le i\le s)=2s.
+\]
+In particular there is a successful time among $0,\ldots,s$.
+\end{corollary}
+
+\paragraph{Two sources of independence.}
+For the representatives alone, Theorem~\ref{thm:value} needs neither
+input. In Mahler's method, Nishioka's theorem compares the
+transcendence degrees of functions in a Mahler system and their
+values at a regular nonzero algebraic point in the open unit disk
+\cite[Theorem~1.1]{Ni}. We give a direct proof for the present
+products. A polynomial relation on the values would allow many
+coefficients to cancel in an auxiliary polynomial. A finite shift
+converts this cancellation into a strong upper bound for algebraic
+integers formed from the truncations. Roots of unity ensure that
+these integers cannot all vanish. The other real embedding of the
+quadratic field then gives the contradiction.
+
+For the logarithms, take adjacent differences within each row.
+These are logarithms of algebraic numbers. We prove that each
+integer part $B_m$ has a prime divisor absent from all its predecessors.
+This makes the differences rationally linearly independent. Input (L)
+and their membership in $\PP$ allow us to use (S) to pass to
+algebraic independence over $K_0$. Finally we replace every difference
+by one of its endpoints while preserving independence.
+Section~\ref{sec:choice} proves that this misses at most one entry
+per row and confines all minimal dependences in finitely many rows
+to a finite set of labels.
+Figure~\ref{fig:proof} records where the two inputs enter and where
+the two fields of coefficients differ.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\small,>=stealth,
+  groupbox/.style={draw=ink,align=center,inner sep=2mm,text width=39mm},
+  proofarrow/.style={->,draw=ink,semithick}]
+ \node[groupbox] (finite) at (0,0) {Truncations along\\the fifth-power orbit};
+ \node[groupbox] (reps) at (53,0) {Representatives $M_d$\\independent over $k$};
+ \node[groupbox] (primes) at (0,-26) {A new prime for\\every $B_m$};
+ \node[groupbox] (diff) at (53,-26) {Differences of logs\\independent over $K_0$};
+ \node[groupbox] (retain) at (106,-26) {Retained logs\\independent over $K_0$};
+ \node[groupbox,fill=ink!6] (joint) at (106,0) {Joint independence\\over $k$};
+ \draw[proofarrow] (finite) -- (reps);
+ \draw[proofarrow] (reps) -- (joint);
+ \draw[proofarrow] (primes) -- (diff);
+ \draw[proofarrow] (diff) -- (retain);
+ \draw[proofarrow] (retain) -- (joint);
+ \node[align=center] (inputs) at (53,-44) {Logarithm theorem (L), period membership\\and separation (S)};
+ \draw[proofarrow] (inputs) -- (diff);
+\end{tikzpicture}
+\caption{The top row uses the finite shift and the norm estimate.
+The lower row first takes adjacent differences and then selects
+endpoints. The two families combine in the upper right. The stronger form uses
+$E$ in place of $K_0$ for the differences and retained logarithms.}
+\label{fig:proof}
+\end{figure}
+
+\section{Products and the perturbation field}
+\label{sec:bridge}
+The two roots $\gamma,\alpha$ of $T^2-3T+1$ are inverse algebraic
+integers, with $0<\alpha<1<\gamma$. Their power sums $T_m=\gamma^m+\alpha^m$ are
+integers since $T_0=2$, $T_1=3$ and $T_{m+2}=3T_{m+1}-T_m$.
+For $m>0$ we have $0<\alpha^m<1$, so
+\[
+ B_m=T_m-1,\qquad a_m=p(\alpha^m),\qquad p(z)=1-z+z^2.
+\]
+This trace calculation is also used for rounded golden-ratio powers
+in \cite{RPH}. Here we need estimates for entire tails.
+The factors are algebraic, $0<a_m<1$, and $1-a_m\le\alpha^m$.
+Since the integers $m5^j$ increase strictly, the deficits
+$1-a_{m5^j}$ are summable by comparison with the geometric series.
+Thus $\sum_j|\log a_{m5^j}|$ converges by the estimate
+$\log(1+x)=O(x)$ near zero. In particular each product converges
+to a positive real number. Write
+\[
+ A_{m,n}=\prod_{j<n}a_{m5^j}.
+\]
+Splitting the product gives $M_m=A_{m,n}M_{m5^n}$, including
+$A_{m,0}=1$. Taking $n=r$ and then taking one further step gives
+\begin{equation}\label{eq:tail}
+ X_{d,r}=M_d\prod_{j<r}a_{d5^j}^{-1},
+ \qquad Y_{d,r}-Y_{d,r+1}=\log a_{d5^r}.
+\end{equation}
+
+\begin{lemma}\label{lem:cut}
+For all $m\ge1$ and $n\ge0$,
+\[
+ 1-\alpha^m\le M_m\le1,\qquad |A_{m,n}-M_m|\le\alpha^{m5^n}.
+\]
+\end{lemma}
+\begin{proof}
+First bound $A_{m,n}$ below by $1-\alpha^m$, by induction on $n$
+simultaneously for all $m$. The empty product suffices at $n=0$.
+At the next step use
+\[
+ A_{m,n+1}=a_m A_{5m,n}
+ \ge a_m(1-\alpha^{5m})\ge a_m-\alpha^{2m}=1-\alpha^m.
+\]
+Passing to the limit proves the first assertion. The difference in
+the second assertion is $A_{m,n}(1-M_{m5^n})$ with $0<A_{m,n}\le1$.
+\end{proof}
+
+We recall the part of the definition of the perturbation field $E$
+in \cite{Comp} needed here. In a fixed Galois number field, suppose
+one can approximate a number at all sufficiently large integer
+scales $N$ to within $e^{-AN}$ by a polynomial in two variables
+$y,z$. It suffices that
+\begin{itemize}
+\item $h(y)\le C\sigma N$ for the absolute logarithmic height $h$,
+and $z$ is a unit with $h(z)=O_{\sigma,A}(N)$,
+\item the degree in $y$ and $C$ are fixed before the choice of
+$0<\sigma\le1$ and $A\ge1$, and
+\item for each such choice a single polynomial over the number field
+works at all sufficiently large $N$, with $y,z$ allowed to vary.
+\end{itemize}
+These data give membership in $E$ by taking denominator one and
+using the unit condition with no finite primes inverted.
+
+\begin{lemma}\label{lem:orbit}
+Every $M_m$ with $m\ge1$ belongs to $E$. One variable of each kind
+and degree one in $y$ suffice.
+\end{lemma}
+\begin{proof}
+Fix the splitting field of the minimal polynomial of $\alpha$.
+The height inequalities for a sum and a product give, for $b\ge1$,
+\[
+ h(p(\alpha^b))\le 2\log 2 + 3b\,h(\alpha)\le cb,
+ \qquad c=2\log 2+3h(\alpha).
+\]
+Take $C=5c$. After $\sigma,A$ are given, choose $t\in\N$ so that
+$\sigma 5^t(-\log\alpha)>A$. For $\sigma N\ge m$ take the least
+$j\ge0$ with $b=m5^j\ge\sigma N$. Then $b\le5\sigma N$. Use
+\[
+ y=A_{m,j},\qquad z=\alpha^b,\qquad
+ P(y,z)=y\prod_{i<t}p(z^{5^i}).
+\]
+Here $h(y)\le c\sum_{i<j}m5^i\le cb\le C\sigma N$ and
+$h(z)=b h(\alpha)\le5\sigma N h(\alpha)$. The unit $z$ supplies all
+$t$ intermediate factors by taking powers. The polynomial gives
+$A_{m,j+t}$ exactly. Lemma~\ref{lem:cut} bounds its error by
+$\alpha^{b5^t}\le e^{-AN}$.
+\end{proof}
+
+In particular $K_0\subseteq E$. The separation theorem of
+\cite{Comp} says that $\PP$ and $E$ are linearly disjoint over $k$.
+Restricting the right field to $K_0$ gives (S). This application uses only the separation theorem and the definition
+of $E$ from that paper.
+\section{Independence of the product values}
+\label{sec:values}
+Fix distinct $d_1,\ldots,d_s\in I$. Along the orbit
+$t_n=\alpha^{5^n}$, the step $t_{n+1}=t_n^5$ controls both the product
+functions and their finite truncations. We first show that the
+distinct monomials in either family satisfy no nontrivial linear
+relation with polynomial coefficients along any tail of this orbit. For the values $M_{d_i}$ we will use the
+truncations directly, pairing an unusually small algebraic integer
+with an explicit bound for its conjugate.
+
+\subsection{The obstruction at roots of unity}
+For an exponent vector $e\in\N^s$ set
+\[
+ Q_e(z)=\prod_{i=1}^s p(z^{d_i})^{e_i}.
+\]
+Every $Q_e$ has constant coefficient one. A root of $p(z^{d_i})$
+has order dividing $6d_i$, since $p$ is the sixth cyclotomic
+polynomial. In particular $Q_e$ never vanishes at a root of unity
+whose order is divisible by five.
+
+\begin{lemma}\label{lem:rigidity}
+For nonzero complex polynomials $A,B$ the identity
+\[
+ A(z^5)Q_e(z)B(z)=B(z^5)Q_f(z)A(z)
+\]
+implies $e=f$.
+\end{lemma}
+\begin{proof}
+Divide $A,B$ by their greatest common divisor and subtract the
+coordinatewise minimum of $e,f$ from both. This cancels common
+polynomial factors on both sides, so we may assume that $A,B$ are
+coprime and the supports of $e,f$ are disjoint.
+
+Suppose $A$ vanishes at a root of unity. Pick such a root $\zeta$
+of largest order $m$. There exists a fifth root $w$ of $\zeta$ of
+order $5m$. Indeed write $\zeta=\exp(2\pi i a/m)$ with $(a,m)=1$,
+adding $m$ to $a$ if necessary to make it prime to five, and use
+$w=\exp(2\pi i a/(5m))$. At $w$ the left side of the identity
+vanishes. Since $B(\zeta)\ne0$ and $Q_f(w)\ne0$, we get $A(w)=0$,
+contrary to maximality. The same argument applies to $B$.
+
+If either exponent vector remains nonzero, let $d_i$ be the largest
+index in the union of their supports. At a primitive $6d_i$th root
+$z$, the factor $p(z^{d_i})$ vanishes and no factor with smaller
+index does. Exactly one of $Q_e,Q_f$ vanishes there. All four
+evaluations of $A,B$ at $z,z^5$ are nonzero, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:sequence}
+Let $e$ range over a finite set of distinct exponent vectors.
+Suppose $u_e(n)\ne0$ and for a common sequence $q(n)$ we have
+\[
+ u_e(n+1)q(n)=u_e(n)Q_e(t_n).
+\]
+If $\sum_e f_e(t_n)u_e(n)=0$ for all sufficiently large $n$, with
+$f_e\in\C[z]$, then every $f_e$ is zero.
+\end{lemma}
+\begin{proof}
+Take a relation with the fewest nonzero coefficients. A single
+term is impossible since the $t_n$ are distinct. Shift by one step
+and multiply by $q(n)$ to obtain another relation on the same terms
+with coefficients $g_e(z)=f_e(z^5)Q_e(z)$. For any $i$ with $f_i\ne0$,
+elimination gives a relation with coefficients $g_e f_i-g_i f_e$
+and one fewer possible term. By minimality they all vanish.
+Choosing $e\ne i$ with $f_e\ne0$ now contradicts
+Lemma~\ref{lem:rigidity} with $A=f_e$, $B=f_i$.
+\end{proof}
+
+We need two consequences. First put $U_e(n)=\prod_i A_{d_i,n}^{e_i}$.
+Since $U_e(n+1)=U_e(n)Q_e(t_n)$, the lemma applies with $q(n)=1$.
+In particular, for polynomials $f_e$ not all zero,
+\begin{equation}\label{eq:prefix}
+ \sum_e f_e(t_n) U_e(n)\ne0\quad\text{for arbitrarily large }n.
+\end{equation}
+Second, it gives a functional independence statement.
+
+\begin{lemma}\label{lem:func}
+The functions $F_d(z)=\prod_{j\ge0}p(z^{d5^j})$, $d\in I$, are
+algebraically independent over $k(z)$. In fact a polynomial relation
+with coefficients in $\C[z]$ valid on any punctured disk about zero
+in the unit disk is trivial.
+\end{lemma}
+\begin{proof}
+For $|z|<1$ the sum of the absolute deviations from one is bounded
+by $2\sum_j |z|^{d5^j}<\infty$. No factor vanishes, so the product
+converges to a nonzero value. We have $F_d(0)=1$,
+$F_d(t_n)=M_{d5^n}$ and $F_d(z)=p(z^d)F_d(z^5)$.
+In a putative relation take $D$ to be the coordinatewise maximum
+of the exponents. For $u_e(n)=\prod_i F_{d_i}(t_n)^{e_i}$ we obtain
+\[
+ u_e(n+1)Q_D(t_n)=u_e(n)Q_{D-e}(t_n).
+\]
+The vectors $D-e$ are distinct. Since $t_n\to0$ through positive
+values, Lemma~\ref{lem:sequence} rules out the relation. For rational
+function coefficients multiply by the square of the product of the
+denominators. The resulting polynomial coefficients all vanish at
+the poles, so the cleared relation holds throughout the punctured disk.
+\end{proof}
+
+\subsection{A finite shift and a quadratic norm}
+\begin{theorem}\label{thm:value}
+The indexed family $(M_d)_{d\in I}$ is algebraically independent over $k$.
+\end{theorem}
+\begin{proof}
+It suffices to prove independence over $\Q$ for any finite family,
+since independence is preserved under an algebraic extension of the
+ground field. Write $M^e=\prod_i M_{d_i}^{e_i}$.
+
+\emph{A dimension deficit.}
+Suppose there is a nonzero relation of total degree $h$ over $\Q$.
+For $D\ge h$ let $\mathcal B=\{0,\ldots,D\}^s$ and let $V$ be the
+$\Q$-span of the $M^e$ for $e\in\mathcal B$. Multiplying polynomials of
+degree at most $D-h$ in each variable by the relation embeds that
+polynomial space into the kernel of evaluation on the larger box.
+Hence
+\[
+ \dim_{\Q}V\le (D+1)^s-(D-h+1)^s.
+\]
+Fix $D$ large enough that $4\dim_{\Q}V<|\mathcal B|$.
+
+\emph{Interpolation with a finite shift.}
+Put $w_e=\sum_i d_i e_i$, choose $\ell=1+\max_{e\in\mathcal B}w_e$,
+and fix $r$ with $5^r>2\ell$. Define
+\[
+ S_e(z)=\prod_{b<r}Q_e(z^{5^b}),\quad
+ H(z)=\prod_{e\in\mathcal B}S_e(z),\quad
+ T_e(z)=\prod_{f\in\mathcal B\setminus\{e\}}S_f(z).
+\]
+These polynomials have rational coefficients and constant term one.
+The point of the shift is the exact identity
+$U_e(n)S_e(t_n)=U_e(n+r)$.
+
+Choose integers $c_{ej}$ for $e\in\mathcal B$, $0\le j<\ell$,
+not all zero, such that
+\[
+ P(z)=\sum_{e,j} c_{ej}M^e z^j T_e(z)
+ \quad\text{is divisible by }z^{4\ell}.
+\]
+Indeed the first $4\ell$ coefficients lie in $V$. The associated
+linear map has target dimension $4\ell\dim_{\Q}V<\ell|\mathcal B|$.
+Clear denominators in a nonzero rational kernel vector.
+
+\emph{Small values on the orbit.}
+For $G_n=\sum_{e,j} c_{ej}t_n^j U_e(n)$ we obtain
+\[
+ H(t_n)G_n-P(t_n)=
+ \sum_{e,j}c_{ej}\bigl(U_e(n+r)-M^e\bigr)t_n^j T_e(t_n).
+\]
+By Lemma~\ref{lem:cut} each factor $A_{d_i,n+r}$ differs from
+$M_{d_i}$ by at most $t_n^{d_i5^r}\le t_n^{5^r}=o(t_n^{2\ell})$.
+The estimate persists under the fixed finite products and powers
+defining $U_e$ by the product difference identity and boundedness.
+Thus the displayed sum is $o(t_n^{2\ell})$. As
+$P(t_n)=O(t_n^{4\ell})$ and $H(t_n)\to1$,
+\begin{equation}\label{eq:small}
+ G_n/t_n^{2\ell}\longrightarrow0.
+\end{equation}
+On the other hand \eqref{eq:prefix}, applied to
+$f_e(z)=\sum_{j<\ell} c_{ej}z^j$, supplies arbitrarily large $n$
+with $G_n\ne0$.
+
+\emph{The norm.}
+Each $G_n$ belongs to $\Z[\alpha]$ because $a_m=B_m\alpha^m$.
+The conjugation $\alpha\mapsto\gamma$ acts only on finite expressions.
+For $u,v\in\Z$,
+\[
+ (u+v\alpha)(u+v\gamma)=u^2+3uv+v^2.
+\]
+For $u+v\alpha\ne0$ this integer is nonzero since $\gamma$ is irrational.
+Put $N=5^n$ and $b_n=2\sum_{j<n}5^j=(N-1)/2$. As
+$a_m'=a_m\gamma^{2m}$, we have $A_{d_i,n}'=A_{d_i,n}\gamma^{d_i b_n}$
+and $t_n'=\gamma^N$. Consequently
+\[
+ G_n'=\sum_{e,j} c_{ej} U_e(n)\gamma^{Nj+b_n w_e},\qquad
+ |t_n^{2\ell}G_n'|\le\sum_{e,j}|c_{ej}|.
+\]
+Here $0<U_e(n)\le1$ and $Nj+b_n w_e\le2\ell N$.
+Together with \eqref{eq:small} this gives $G_nG_n'\to0$, impossible
+since $|G_nG_n'|\ge1$ whenever $G_n\ne0$.
+\end{proof}
+\section{A new prime for each factor}\label{sec:primes}
+The arithmetic step is a primitive divisor problem. Classical results
+such as Carmichael's theorem concern terms of Lucas sequences
+\cite[Theorem~1]{Yab}. Here $B_m$ is a shifted power sum. A prime at
+which the quadratic unit has order $6m$ will serve our purpose.
+We obtain one directly, allowing for primes dividing $6m$.
+
+\begin{lemma}\label{lem:prime}
+For each $m\ge1$ there is a prime dividing $B_m$ and none of the
+$B_j$ with $1\le j<m$.
+\end{lemma}
+\begin{proof}
+Since $B_1=2$ and $B_2=6$, the primes $2$ and $3$ suffice for the
+first two terms. Fix $m\ge3$, put $N=6m$ and write $s=\phi(N)$ for
+Euler's totient. In the quadratic order $R=\Z[g]$ with $g^2=3g-1$
+the unit $g$ has inverse $3-g$. Under the real embeddings it maps to
+$\gamma$ and $\alpha$. In particular $B_j=g^j+g^{-j}-1$ for $j\ge1$.
+
+\emph{An integer of controlled size.}
+Since $N>2$ the totient $s$ is even, and the element $C_N=g^{-s/2}\Phi_N(g)$ belongs to $R$.
+The reciprocal identity for $\Phi_N$ gives equal values under the two
+embeddings. Hence its coefficient of $g$ vanishes and $C_N\in\Z$.
+M\"obius inversion in $\prod_{j\mid N}\Phi_j(\gamma)=\gamma^N-1$
+gives
+\[
+ C_N=\varphi^s\prod_{j\mid N}(1-\alpha^j)^{\mu(N/j)}
+ \ \ge\ \varphi^s (1-\alpha)
+      \left(1-\frac{\alpha^2}{1-\alpha}\right)
+ =\varphi^s(1-\alpha-\alpha^2).
+\]
+Indeed replacing all the exponents by one only decreases the product,
+and a finite product for $j\ge2$ is bounded below by
+$1-\sum_{j\ge2}\alpha^j$.
+
+We have $s\ge6$. For odd $m$ take a prime $q\mid m$, so that
+$\phi(6q)\mid s$ and $\phi(6q)\ge6$. For even $m$ take $q\mid m/2$
+prime and use $\phi(12q)\mid s$ and $\phi(12q)\ge8$.
+At $s=6$ the lower bound above equals $4\varphi+2>7$.
+As $\varphi>(s+2)/(s+1)$ for $s\ge6$, we obtain
+\begin{equation}\label{eq:cyclosize}
+ C_N>s+1\ge q\qquad\text{for every prime }q\mid N.
+\end{equation}
+The last inequality follows from $\phi(q)\mid s$.
+
+\emph{Orders in characteristic $p$.}
+For each prime $p\mid C_N$, write $N=p^a l$ with $p\nmid l$.
+In an algebraic closure of $\mathbb F_p$, each root $x$ of
+$X^2-3X+1$ satisfies $\Phi_N(x)=0$ by evaluation in $R$.
+Its order is $l$. For $a=0$ this follows from separability of
+$X^N-1$. For $a>0$ reduce the identity
+$\Phi_N(X)\Phi_l(X^{p^{a-1}})=\Phi_l(X^{p^a})$ modulo $p$
+and cancel to get $\Phi_N=\Phi_l^{p^a-p^{a-1}}$.
+Frobenius maps $x$ to $x$ or $x^{-1}$, so $l\mid p-1$ or
+$l\mid p+1$. The prime $5$ cannot occur, since the sole root
+in characteristic five is $-1$ of order two and $3\mid l$ in that case.
+
+In every remaining characteristic the two roots are distinct.
+As $X^l-1$ vanishes at both, its remainder modulo $X^2-3X+1$ has
+both coefficients divisible by $p$. Thus
+\[
+ g^l\equiv1\pmod{pR}.
+\]
+
+\emph{Exceptional primes.}
+Call a prime divisor of $C_N$ exceptional if it divides $N$.
+An odd exceptional prime $p$ is the largest prime factor of $N$,
+since all prime factors of $p-1$ and $p+1$ are smaller than $p$.
+If $2$ is exceptional then $l=3$ and $N=3\cdot2^a$ with $a\ge3$.
+Here $3$ cannot be exceptional, since $2^a$ divides neither $2$ nor
+$4$. Thus at most one prime is exceptional.
+
+Fix such a prime $p$, and set $w=g^{N/p}=(g^l)^{p^{a-1}}$.
+The quotient polynomial $(X^N-1)/(X^{N/p}-1)$ is divisible by
+$\Phi_N(X)$, hence $C_N$ divides $\sum_{j=0}^{p-1}w^j$ in $R$.
+For odd $p$, including $p=3$, the congruence $w\equiv1\pmod{pR}$
+gives
+\[
+ \sum_{j=0}^{p-1}w^j\equiv p+(w-1)\sum_{j=0}^{p-1}j
+ \equiv p\pmod{p^2 R}.
+\]
+For $p=2$, the element $g^l\equiv1\pmod{2R}$ is raised to an even
+power, so $w\equiv1\pmod{4R}$ and the same conclusion holds.
+Since $R$ is free over $\Z$ with basis $1,g$, we have $p\notin p^2R$.
+This proves $p^2\nmid C_N$.
+
+\emph{A new prime.}
+By \eqref{eq:cyclosize} there must be some prime $p\mid C_N$ with
+$p\nmid N$. The order of $x$ is now $6m$, so $x^m$ is a primitive
+sixth root in characteristic different from two and three.
+Consequently $x^m+x^{-m}-1=0$, giving $p\mid B_m$.
+Conversely $p\mid B_j$ implies $(x^j)^2-x^j+1=0$ and hence
+$x^{6j}=1$. Thus $m\mid j$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:logs}
+The numbers $a_m$, $m\ge1$, are multiplicatively independent.
+Their real logarithms are linearly independent over $\Q$.
+\end{lemma}
+\begin{proof}
+A finite multiplicative relation with integer exponents would force
+a power $\gamma^b$, $b\in\Z$, to be rational. If $b\ne0$ this would
+make $\alpha^{|b|}$ a rational algebraic integer strictly between
+zero and one. Thus $b=0$ and the same exponents give a multiplicative
+relation among the $B_m$. At the largest index with nonzero exponent,
+the valuation at the prime of Lemma~\ref{lem:prime} contradicts this
+relation. Clear denominators in a rational linear relation among the
+logarithms and exponentiate to finish.
+\end{proof}
+
+\begin{lemma}\label{lem:diff}
+The full family
+$(Y_{d,r}-Y_{d,r+1})_{d\in I,\,r\in\N}$ is algebraically independent
+over $K_0$ and over $E$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:logs} and (L), the $\log a_m$ are algebraically
+independent over $k$, since $\exp(\log a_m)=a_m$ is algebraic.
+The same exponential identity puts each logarithm in $\PP$
+by \cite{Per}. Their distinct monomials are linearly independent
+over $k$ in $\PP$. By linear disjointness the monomials remain
+linearly independent over $K_0$, or over $E$ with the stronger
+separation result. Finally $d5^r$ determines $r$ by its $5$-adic
+valuation and then determines $d$, so \eqref{eq:tail} gives the
+assertion with all its labels.
+\end{proof}
+\section{Choosing the omissions}
+\label{sec:choice}
+The following selection argument applies to sequences indexed by an
+arbitrary set of rows. Its first step works even for pairs without
+a prescribed adjacency pattern.
+
+\begin{lemma}[Independent endpoints]\label{lem:endpoints}
+Let $a_i,b_i$ belong to an extension field of $L$, with $i\in H$.
+If the indexed family $(a_i-b_i)_{i\in H}$ is algebraically independent
+over $L$, one can choose one of $a_i,b_i$ at every index so that the
+chosen indexed family is algebraically independent over $L$.
+\end{lemma}
+\begin{proof}
+Start with the full independent family of differences. We can process
+any finite set of indices one at a time. At the index $i$ being
+processed, let $D$ be the field generated over $L$ by all other
+current entries. The difference $a_i-b_i$ is transcendental over $D$,
+so at least one of $a_i,b_i$ is transcendental over $D$. Replacing
+that difference by this endpoint preserves independence.
+
+In the compact space $\{0,1\}^H$ of choices, impose for each finite
+$S\subseteq H$ the condition that the endpoints chosen on $S$ are
+independent. This is closed since it depends on finitely many bits.
+For finitely many conditions, process their union by the preceding
+argument. The finite intersection property now gives a single choice
+passing every finite test, as required.
+\end{proof}
+
+\begin{lemma}[Omissions on rays]\label{lem:choice}
+Over a field $L$, suppose that all adjacent differences in a collection
+of sequences $(y_{i,t})_{t\ge0}$ are algebraically independent as an
+indexed family. One can omit at most one entry per sequence and obtain
+an algebraically independent indexed family of all remaining entries.
+\end{lemma}
+\begin{proof}
+Think of $(i,t)$ as a vertex and join it to $(i,t+1)$ by an edge.
+Apply Lemma~\ref{lem:endpoints} to the pairs at the ends of all
+edges. Two edges cannot select the same vertex, since this would
+repeat a value in an independent indexed family.
+
+If $(i,t)$ is missed, the edge from $t$ to $t+1$ in that row must
+choose $t+1$. The next edge must choose $t+2$, and induction forces
+every subsequent edge to choose its right endpoint. Thus at most one
+vertex per row is missed. Omit precisely the missed vertices, leaving
+a fully covered row unchanged. The remaining labels reindex the chosen
+independent family.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint} and Corollary~\ref{cor:time}]
+Apply Lemma~\ref{lem:choice} to the logarithms over $E$, using
+Lemma~\ref{lem:diff}. The resulting retained logarithms are also
+independent over $K_0\subseteq E$. Collect any polynomial relation
+over $k$ on the joint family in monomials in the retained logarithms.
+Their coefficients belong to $K_0$ and all vanish by independence over
+$K_0$. Theorem~\ref{thm:value} then forces the coefficient polynomials
+in the representatives to vanish identically. For joint independence
+alone one can make the initial choice over $K_0$, using just (S) for
+the separation step.
+
+For $s$ specified rows the union of their omission sets has size at
+most $s$. At each time outside this union the $s$ representatives and
+$s$ logarithms form an independent subfamily. Replacing each
+representative by $X_{d,r}$ is an invertible diagonal scaling over $k$
+by \eqref{eq:tail}, preserving independence. These $2s$ entries thus
+form a transcendence basis of the field they generate. At least one
+of $0,\ldots,s$ lies outside the union. Taking the single row $d=1$
+proves the alternative in the introduction.
+\end{proof}
+
+\begin{corollary}[Finite support]\label{cor:support}
+Fix $s$ rows and use their logarithms with their labels. Write $\rho$
+for rank over $K_0$. There is a finite label set $A$ containing every
+minimal dependent set and satisfying
+\[
+ |S|-\rho(S)\le |A|-\rho(A)\le s
+ \qquad\text{for every finite set of labels } S.
+\]
+Outside $A$ the logarithms are algebraically independent over
+$K_0(Y_A)$.
+\end{corollary}
+\begin{proof}
+Use the algebraic matroid over $K_0$ on the labels, including separate
+labels for equal values. Extend the retained
+independent set from Theorem~\ref{thm:joint} to a basis $B$. At most
+$s$ labels lie outside $B$. For each of these, take its fundamental
+circuit relative to $B$, the unique minimal dependent subset of $B$
+with that label adjoined. These circuits are finite because algebraic
+dependence is witnessed on finitely many entries. Let $A$ be their
+union together with all omitted labels.
+
+Every label outside $A$ belongs to $B$ and to no fundamental circuit,
+so it is a coloop. Indeed deleting it from $B$ leaves a set spanning
+all other labels. Consequently no circuit contains it. The labels
+outside $A$ are independent over the field generated by the labels
+in $A$, and for every finite $T$ disjoint from $A$,
+$\rho(A\cup T)=\rho(A)+|T|$.
+
+In particular $A$ maximizes the deficiency $|S|-\rho(S)$ among finite
+label sets $S$. Adjoining $A$ to $S$ cannot decrease deficiency, while
+$A\cup S$ has the same deficiency as $A$ by the rank formula.
+The maximum is at most $s$ since removing at most $s$ labels leaves an
+independent set. This proof gives no estimate for $|A|$.
+\end{proof}
+
+\paragraph{Why an initial time remains open.}\label{par:initial}
+For any algebraically independent family $(z_r)_{r\ge0}$, the recurrence
+$y_0=0$, $y_{r+1}=y_r-z_r$ has independent differences and an
+algebraic first entry. The failure persists under absolute convergence
+of the differences and a zero limit of the sequence.
+
+Indeed choose a countable family of distinct elements in a
+transcendence basis of $\R$ over $\Q$. The basis is infinite because an
+algebraic extension of a field generated by finitely many elements over
+$\Q$ is countable. By multiplying each chosen element by a suitable
+nonzero rational number we obtain independent real numbers
+$0<u_j<2^{-j}$ for $j\ge1$. Set $y_0=0$ and $y_j=u_j$ for $j\ge1$.
+On each initial segment the change to the differences $y_i-y_{i+1}$
+is invertible over $\Q$, with inverse given by negative partial sums.
+The differences are thus algebraically independent over $\Q$, hence
+over $k$ after embedding in $\C$ and extending algebraic scalars.
+They are absolutely summable and telescope to zero. This example
+addresses the abstract inference only. The independence of
+$(M_1,\log M_1)$ remains unresolved here.
+\paragraph{Verification.}
+The accompanying \href{https://github.com/ixixi/rounded-power-logarithmic-tails}
+{Lean sources} include the proof of Theorem~\ref{thm:joint} in
+\texttt{TailProof.joint}.
+The file \texttt{checks/Claims.tsv} links the paper's statements to
+their Lean declarations.
+We use the companion library at commit
+\href{https://github.com/ixixi/relative-subspace-approximation/tree/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280}{\texttt{b9f4c05f2dde}}
+for \texttt{OrbitProof.\allowbreak periodSeparation} and for the port of the Lean
+sources in \cite{Per,Log}. OpenAI Codex developed the Lean proofs and assisted with
+the mathematical arguments and the English manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{Ni} B. Adamczewski and C. Faverjon,
+\href{https://arxiv.org/abs/2210.14528v1}{A new proof of Nishioka's
+theorem in Mahler's method}, arXiv:2210.14528v1 (2022).
+\bibitem{Comp} Y. Odagiri,
+\href{https://github.com/ixixi/relative-subspace-approximation}
+{A relative subspace theorem and sharp multiplicative approximation with
+sparse perturbations}, companion preprint (2026), the definition of $E$
+and the separation theorem.
+\bibitem{RPH} Y. Odagiri,
+\href{https://github.com/ixixi/rounded-powers-hilbert}
+{Universal Hilbert sets from rounded algebraic powers}, preprint (2026),
+\texttt{RPH/Examples.lean}.
+\bibitem{Per} OpenAI, \linkup{Curves/PeriodDefs.lean}
+{The curve-period field} and \linkup{Curves/PeriodBasic.lean}
+{logarithms in the curve-period field}, Lean source,
+commit \texttt{0364b3e06d1c}, declarations
+\texttt{periodField} and \texttt{log\_mem\_periodField}.
+\bibitem{Log} OpenAI, \linkup{MixedTate/NumericalPeriods.lean}
+{Logarithms of algebraic numbers}, Lean source, same commit,
+declaration \texttt{algebraicIndependent\_logarithms}.
+\bibitem{Yab} M. Yabuta,
+\href{https://www.fq.math.ca/Scanned/39-5/yabuta.pdf}
+{A simple proof of Carmichael's theorem on primitive divisors},
+Fibonacci Quart. \textbf{39} (2001), 439--443.
+\end{thebibliography}
+\end{document}

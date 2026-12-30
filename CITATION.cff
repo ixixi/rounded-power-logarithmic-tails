@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when referring to these results."
+type: software
+title: "Joint algebraic independence of rounded-power products and logarithmic tails"
+authors:
+  - family-names: Odagiri
+    given-names: Yuri
+    orcid: "https://orcid.org/0009-0001-2250-1784"
+repository-code: "https://github.com/ixixi/rounded-power-logarithmic-tails"
+preferred-citation:
+  type: unpublished
+  title: "Joint algebraic independence of rounded-power products and logarithmic tails"
+  authors:
+    - family-names: Odagiri
+      given-names: Yuri
+      orcid: "https://orcid.org/0009-0001-2250-1784"
+  year: 2026
+  notes: "Preprint, 31 December 2026."
