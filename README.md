@@ -38,6 +38,8 @@ Use `import TailProof`. The [full map](checks/Claims.tsv) gives the TeX label, L
 | §5, Corollary 5.3 | [`finiteSupport`](TailProof/Arithmetic/DiffFinal.lean) | Common finite support of all circuits for finitely many rows |
 | §5, last paragraph | [`initial_failure` and `summable_initial_failure`](TailProof/Products/OrbitExamples.lean) in `TailProof.Examples` | Independent increments alone cannot guarantee the initial time |
 
+For $m \ge 3$ the proof finds a prime at which the quadratic unit has order $6m$. It treats the first two terms separately. The [cyclotomic estimates](TailProof/Arithmetic/PrimeBounds.lean) include the bound $\phi(6m) \ge 8$ for even $m \ge 3$ and show that an odd exceptional prime is the largest prime factor of $6m$.
+
 The functional and value results use one polynomial obstruction on the fifth-power orbit. The value proof works with finite truncations and applies conjugation only to quadratic integers. Neither result requires the period field or the logarithm theorem.
 
 The trace recurrence in §2 follows the idea of [`RPH/Examples.lean`](https://github.com/ixixi/rounded-powers-hilbert/blob/main/RPH/Examples.lean). The recurrence and floor estimate are proved here directly.
@@ -54,7 +56,7 @@ lake env lean checks/Verify.lean
 lake env lean checks/VerifyFinal.lean
 ~~~
 
-[`Verify.lean`](checks/Verify.lean) checks every declaration contributed by the library and the solution, including private and generated declarations. It traverses all dependencies for axioms and rejects anything outside `propext`, `Classical.choice` and `Quot.sound`. It also checks the declaration map against the imported modules, source paths and manuscript labels. [`VerifyFinal.lean`](checks/VerifyFinal.lean) independently specifies ten principal types, including the explicit product statement, both fields of coefficients, the time bound, finite support and the external inputs. It also verifies 36 direct references in the proof terms, including the actual uses of both period results and the logarithm theorem.
+[`Verify.lean`](checks/Verify.lean) checks every declaration contributed by the library and the solution, including private and generated declarations. It traverses all dependencies for axioms and rejects anything outside `propext`, `Classical.choice` and `Quot.sound`. It also checks the declaration map against the imported modules, source paths and manuscript labels. [`VerifyFinal.lean`](checks/VerifyFinal.lean) independently specifies fifteen statements, including the explicit product statement, both fields of coefficients, the time bound, finite support, the external inputs and the auxiliary bounds for primitive divisors. It checks the two-variable specialization of the perturbation-field definition in §2 and the chain of totient bounds for even indices in §4. It also verifies 42 direct references in the proof terms, including the actual uses of both period results and the logarithm theorem.
 
 ## Explicit comparison
 

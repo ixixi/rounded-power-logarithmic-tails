@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
 \usepackage{tikz}
-\usepackage[margin=27mm]{geometry}
+\usepackage[hmargin=27mm,vmargin=25mm]{geometry}
 \definecolor{ink}{HTML}{16476B}
 \usepackage[colorlinks,allcolors=ink]{hyperref}
 \newcommand{\PaperTitle}{Joint algebraic independence of rounded-power products and logarithmic tails}
@@ -29,18 +29,18 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-For $\gamma=(3+\sqrt5)/2$ consider the products
+For $\gamma=(3+\sqrt5)/2$ and integers $m\ge1$ put
 $M_m=\prod_{j\ge0}(\lfloor\gamma^{m5^j}\rfloor/\gamma^{m5^j})$.
-At least one of the pairs $(M_1,\log M_1)$ and $(M_5,\log M_5)$
-is algebraically independent. More generally one may keep every
-$M_d$ with $5\nmid d$ and all but at most one logarithm from each row
-$(\log M_{d5^r})_{r\ge0}$ in a single algebraically independent family.
-For any $s$ distinct rows, the products and logarithms taken at the
-same time have transcendence degree $2s$ at all but at most $s$ times.
-The proof uses a logarithm theorem and a separation theorem for the
-field of curve periods. A finite shift along a Mahler orbit and
-a quadratic norm estimate prove independence of the representative
-products without either input.
+At least one of $(M_1,\log M_1)$ and $(M_5,\log M_5)$ is algebraically
+independent over $\kk$. More generally, keep all $M_d$ with $5\nmid d$.
+A single choice of at most one omission per row $(\log M_{d5^r})_{r\ge0}$
+makes these representatives and the remaining real logarithms jointly
+algebraically independent over $\kk$. For $s$ distinct such $d_i$, there
+are at most $s$ integers $r\ge0$ at which the pairs
+$(M_{d_i5^r},\log M_{d_i5^r})$ have transcendence degree below $2s$
+over $\kk$. We use a logarithm theorem and separation from the
+curve-period field. For the representatives alone a finite shift
+along a Mahler orbit and a quadratic norm suffice.
 \end{abstract}
 
 \section{A pair and a simultaneous choice}\label{sec:main}
@@ -121,9 +121,10 @@ This makes the differences rationally linearly independent. Input (L)
 and their membership in $\PP$ allow us to use (S) to pass to
 algebraic independence over $K_0$. Finally we replace every difference
 by one of its endpoints while preserving independence.
-Section~\ref{sec:choice} proves that this misses at most one entry
-per row and confines all minimal dependences in finitely many rows
-to a finite set of labels.
+Section~\ref{sec:choice} shows that this misses at most one logarithm
+per row. In any fixed finite set of rows, all minimal algebraic
+dependences among the logarithms over $K_0$ have their labels in
+one finite set.
 Figure~\ref{fig:proof} records where the two inputs enter and where
 the two fields of coefficients differ.
 
@@ -148,8 +149,9 @@ the two fields of coefficients differ.
 \end{tikzpicture}
 \caption{The top row uses the finite shift and the norm estimate.
 The lower row first takes adjacent differences and then selects
-endpoints. The two families combine in the upper right. The stronger form uses
-$E$ in place of $K_0$ for the differences and retained logarithms.}
+endpoints. The two families combine in the upper right. For the
+stronger conclusion we use the separation of $\PP$ from $E$ in
+\cite{Comp}, replacing $K_0$ by $E$ throughout the lower row.}
 \label{fig:proof}
 \end{figure}
 
@@ -198,19 +200,18 @@ Passing to the limit proves the first assertion. The difference in
 the second assertion is $A_{m,n}(1-M_{m5^n})$ with $0<A_{m,n}\le1$.
 \end{proof}
 
-We recall the part of the definition of the perturbation field $E$
-in \cite{Comp} needed here. In a fixed Galois number field, suppose
-one can approximate a number at all sufficiently large integer
-scales $N$ to within $e^{-AN}$ by a polynomial in two variables
-$y,z$. It suffices that
-\begin{itemize}
-\item $h(y)\le C\sigma N$ for the absolute logarithmic height $h$,
-and $z$ is a unit with $h(z)=O_{\sigma,A}(N)$,
-\item the degree in $y$ and $C$ are fixed before the choice of
-$0<\sigma\le1$ and $A\ge1$, and
-\item for each such choice a single polynomial over the number field
-works at all sufficiently large $N$, with $y,z$ allowed to vary.
-\end{itemize}
+Here is a sufficient condition for a complex number $x$ to belong
+to the perturbation field $E$ of \cite{Comp}. Fix a Galois number
+field $F\subset\C$, a constant $C>0$ and a degree bound $D$.
+For each $0<\sigma\le1$ and $A\ge1$, suppose that there is a single
+$P\in F[Y,Z]$ with $\deg_Y P\le D$ such that for every sufficiently
+large integer $N$ we can find $y\in F$ and a unit
+$z\in\mathcal O_F^\times$ of its ring of integers with
+\[
+ |x-P(y,z)|\le e^{-AN},\qquad h(y)\le C\sigma N,\qquad
+ h(z)=O_{\sigma,A}(N),
+\]
+where $h$ denotes the absolute logarithmic height.
 These data give membership in $E$ by taking denominator one and
 using the unit condition with no finite primes inverted.
 
@@ -245,9 +246,11 @@ Restricting the right field to $K_0$ gives (S). This application uses only the s
 of $E$ from that paper.
 \section{Independence of the product values}
 \label{sec:values}
-Fix distinct $d_1,\ldots,d_s\in I$. Along the orbit
-$t_n=\alpha^{5^n}$, the step $t_{n+1}=t_n^5$ controls both the product
-functions and their finite truncations. We first show that the
+Fix distinct $d_1,\ldots,d_s\in I$. For a general criterion for
+functional independence using ratios $g(z^5)/g(z)$ of rational
+functions, see Nishioka \cite[\S4, Theorem~3(ii)]{Nis}. Here we
+need an argument that also works for finite truncations. The step
+$t_{n+1}=t_n^5$ on the orbit $t_n=\alpha^{5^n}$ controls both. We first show that the
 distinct monomials in either family satisfy no nontrivial linear
 relation with polynomial coefficients along any tail of this orbit. For the values $M_{d_i}$ we will use the
 truncations directly, pairing an unusually small algebraic integer
@@ -284,10 +287,10 @@ $w=\exp(2\pi i a/(5m))$. At $w$ the left side of the identity
 vanishes. Since $B(\zeta)\ne0$ and $Q_f(w)\ne0$, we get $A(w)=0$,
 contrary to maximality. The same argument applies to $B$.
 
-If either exponent vector remains nonzero, let $d_i$ be the largest
-index in the union of their supports. At a primitive $6d_i$th root
-$z$, the factor $p(z^{d_i})$ vanishes and no factor with smaller
-index does. Exactly one of $Q_e,Q_f$ vanishes there. All four
+If either vector remains nonzero, choose $i$ with $d_i$ maximal
+among the $d_j$ for which $e_j$ or $f_j$ is nonzero. At a primitive
+root $z$ of order $6d_i$, the factor $p(z^{d_i})$ vanishes, whereas
+$p(z^{d_j})\ne0$ for every $d_j<d_i$. Exactly one of $Q_e,Q_f$ vanishes there. All four
 evaluations of $A,B$ at $z,z^5$ are nonzero, a contradiction.
 \end{proof}
 
@@ -400,6 +403,9 @@ $P(t_n)=O(t_n^{4\ell})$ and $H(t_n)\to1$,
 \begin{equation}\label{eq:small}
  G_n/t_n^{2\ell}\longrightarrow0.
 \end{equation}
+The shift has improved the approximation without lengthening the
+truncations in $G_n$. Thus $r$ may affect the coefficients $c_{ej}$
+but will not enter the exponent in the conjugate bound below.
 On the other hand \eqref{eq:prefix}, applied to
 $f_e(z)=\sum_{j<\ell} c_{ej}z^j$, supplies arbitrarily large $n$
 with $G_n\ne0$.
@@ -424,11 +430,13 @@ Together with \eqref{eq:small} this gives $G_nG_n'\to0$, impossible
 since $|G_nG_n'|\ge1$ whenever $G_n\ne0$.
 \end{proof}
 \section{A new prime for each factor}\label{sec:primes}
-The arithmetic step is a primitive divisor problem. Classical results
-such as Carmichael's theorem concern terms of Lucas sequences
-\cite[Theorem~1]{Yab}. Here $B_m$ is a shifted power sum. A prime at
-which the quadratic unit has order $6m$ will serve our purpose.
-We obtain one directly, allowing for primes dividing $6m$.
+Our primitive divisor problem is related to Carmichael's theorem on
+Lucas sequences \cite[Theorem~1]{Yab}. A closer comparison is the case
+$(L,M)=(5,1)$ of the primitive divisor theorem for real Lehmer sequences
+\cite[Theorem~5]{Yab}, \cite[Theorem~1.0]{Dur}. We give a direct
+argument for the shifted power sums $B_m$. For $m\ge3$ we find a prime at
+which the quadratic unit has order $6m$. We treat the first two
+terms separately.
 
 \begin{lemma}\label{lem:prime}
 For each $m\ge1$ there is a prime dividing $B_m$ and none of the
@@ -445,10 +453,12 @@ $\gamma$ and $\alpha$. In particular $B_j=g^j+g^{-j}-1$ for $j\ge1$.
 Since $N>2$ the totient $s$ is even, and the element $C_N=g^{-s/2}\Phi_N(g)$ belongs to $R$.
 The reciprocal identity for $\Phi_N$ gives equal values under the two
 embeddings. Hence its coefficient of $g$ vanishes and $C_N\in\Z$.
-M\"obius inversion in $\prod_{j\mid N}\Phi_j(\gamma)=\gamma^N-1$
-gives
+For the lower bound we follow the argument of Yabuta
+\cite[Lemma~4]{Yab}. Here $0<\alpha<1/2$ and $N>2$.
+M\"obius inversion gives
 \[
- C_N=\varphi^s\prod_{j\mid N}(1-\alpha^j)^{\mu(N/j)}
+ C_N=\varphi^s\Phi_N(\alpha)
+ =\varphi^s\prod_{j\mid N}(1-\alpha^j)^{\mu(N/j)}
  \ \ge\ \varphi^s (1-\alpha)
       \left(1-\frac{\alpha^2}{1-\alpha}\right)
  =\varphi^s(1-\alpha-\alpha^2).
@@ -459,7 +469,7 @@ $1-\sum_{j\ge2}\alpha^j$.
 
 We have $s\ge6$. For odd $m$ take a prime $q\mid m$, so that
 $\phi(6q)\mid s$ and $\phi(6q)\ge6$. For even $m$ take $q\mid m/2$
-prime and use $\phi(12q)\mid s$ and $\phi(12q)\ge8$.
+prime. Then $\phi(12q)\mid s$ and $s\ge\phi(12q)\ge8$.
 At $s=6$ the lower bound above equals $4\varphi+2>7$.
 As $\varphi>(s+2)/(s+1)$ for $s\ge6$, we obtain
 \begin{equation}\label{eq:cyclosize}
@@ -548,11 +558,11 @@ separation result. Finally $d5^r$ determines $r$ by its $5$-adic
 valuation and then determines $d$, so \eqref{eq:tail} gives the
 assertion with all its labels.
 \end{proof}
+
+\newpage
 \section{Choosing the omissions}
 \label{sec:choice}
-The following selection argument applies to sequences indexed by an
-arbitrary set of rows. Its first step works even for pairs without
-a prescribed adjacency pattern.
+We first choose endpoints for an arbitrary family of pairs.
 
 \begin{lemma}[Independent endpoints]\label{lem:endpoints}
 Let $a_i,b_i$ belong to an extension field of $L$, with $i\in H$.
@@ -577,10 +587,10 @@ passing every finite test, as required.
 \end{proof}
 
 \begin{lemma}[Omissions on rays]\label{lem:choice}
-Over a field $L$, suppose that all adjacent differences in a collection
-of sequences $(y_{i,t})_{t\ge0}$ are algebraically independent as an
-indexed family. One can omit at most one entry per sequence and obtain
-an algebraically independent indexed family of all remaining entries.
+If the adjacent differences $(y_{i,t}-y_{i,t+1})_{i\in H,t\ge0}$ are
+algebraically independent over $L$, one can omit at most one term
+per row so that all remaining entries form an algebraically
+independent indexed family over $L$.
 \end{lemma}
 \begin{proof}
 Think of $(i,t)$ as a vertex and join it to $(i,t+1)$ by an edge.
@@ -613,12 +623,12 @@ $s$ logarithms form an independent subfamily. Replacing each
 representative by $X_{d,r}$ is an invertible diagonal scaling over $k$
 by \eqref{eq:tail}, preserving independence. These $2s$ entries thus
 form a transcendence basis of the field they generate. At least one
-of $0,\ldots,s$ lies outside the union. Taking the single row $d=1$
-proves the alternative in the introduction.
+of $0,\ldots,s$ lies outside the union. The case $d=1$ gives our two
+candidate pairs.
 \end{proof}
 
 \begin{corollary}[Finite support]\label{cor:support}
-Fix $s$ rows and use their logarithms with their labels. Write $\rho$
+Fix $s$ distinct rows and consider their labelled logarithms. Write $\rho$
 for rank over $K_0$. There is a finite label set $A$ containing every
 minimal dependent set and satisfying
 \[
@@ -629,20 +639,22 @@ Outside $A$ the logarithms are algebraically independent over
 $K_0(Y_A)$.
 \end{corollary}
 \begin{proof}
-Use the algebraic matroid over $K_0$ on the labels, including separate
-labels for equal values. Extend the retained
-independent set from Theorem~\ref{thm:joint} to a basis $B$. At most
-$s$ labels lie outside $B$. For each of these, take its fundamental
-circuit relative to $B$, the unique minimal dependent subset of $B$
-with that label adjoined. These circuits are finite because algebraic
+In the algebraic matroid over $K_0$ keep separate labels for equal
+values. Extend the independent set from Theorem~\ref{thm:joint} to a
+basis $B$. At most $s$ labels lie outside $B$.
+
+For each such label $i$, take its fundamental circuit, the unique
+minimal dependent subset of $B\cup\{i\}$. These circuits are finite because algebraic
 dependence is witnessed on finitely many entries. Let $A$ be their
 union together with all omitted labels.
 
 Every label outside $A$ belongs to $B$ and to no fundamental circuit,
 so it is a coloop. Indeed deleting it from $B$ leaves a set spanning
-all other labels. Consequently no circuit contains it. The labels
-outside $A$ are independent over the field generated by the labels
-in $A$, and for every finite $T$ disjoint from $A$,
+all other labels. Consequently no circuit contains it. Its logarithm
+is therefore transcendental over the field generated over $K_0$ by all
+the other labelled logarithms in these rows. Thus the logarithms
+outside $A$ are independent over $K_0(Y_A)$, even if those in $A$
+are dependent. For every finite $T$ disjoint from $A$,
 $\rho(A\cup T)=\rho(A)+|T|$.
 
 In particular $A$ maximizes the deficiency $|S|-\rho(S)$ among finite
@@ -684,9 +696,19 @@ sources in \cite{Per,Log}. OpenAI Codex developed the Lean proofs and assisted w
 the mathematical arguments and the English manuscript.
 
 \begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
 \bibitem{Ni} B. Adamczewski and C. Faverjon,
 \href{https://arxiv.org/abs/2210.14528v1}{A new proof of Nishioka's
 theorem in Mahler's method}, arXiv:2210.14528v1 (2022).
+\bibitem{Dur} L. K. Durst,
+\href{https://msp.org/pjm/1959/9-2/pjm-v9-n2-p08-s.pdf}
+{Exceptional real Lehmer sequences},
+Pacific J. Math. \textbf{9} (1959), 437--441.
+\bibitem{Nis} K. Nishioka,
+\href{https://www.numdam.org/article/CM_1994__92_1_87_0.pdf}
+{Algebraic independence by Mahler's method and $S$-unit equations},
+Compositio Math. \textbf{92} (1994), 87--110.
 \bibitem{Comp} Y. Odagiri,
 \href{https://github.com/ixixi/relative-subspace-approximation}
 {A relative subspace theorem and sharp multiplicative approximation with

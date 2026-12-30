@@ -15,6 +15,7 @@ import all TailProof.Arithmetic.DiffPeriod
 import all TailProof.Arithmetic.LogIndependent
 import all TailProof.Arithmetic.LogMem
 import all TailProof.Arithmetic.Prime
+import all TailProof.Arithmetic.PrimeBounds
 import all TailProof.Choice.Joint
 import all TailProof.Choice.Select
 import all TailProof.Choice.Support

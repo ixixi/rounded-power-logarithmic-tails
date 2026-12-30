@@ -206,6 +206,11 @@ PRIME	lem:prime	TailProof.cycloInt_quad	TailProof/Arithmetic/CycloRing.lean	The 
 PRIME	lem:prime	TailProof.cycloInt_mul	TailProof/Arithmetic/CycloRing.lean	Cyclotomic value equals the normalized integer times the unit power
 PRIME	lem:prime	TailProof.cycloInt_real	TailProof/Arithmetic/CycloRing.lean	Real expression for the normalized integer
 PRIME	eq:cyclosize	TailProof.cycloInt_lower	TailProof/Arithmetic/CycloRing.lean	The normalized integer exceeds the totient plus one
+PRIME	lem:prime	TailProof.alpha_lt_half	TailProof/Arithmetic/PrimeBounds.lean	The reciprocal quadratic unit lies below one half
+PRIME	eq:cyclosize	TailProof.totient_twelve_mul	TailProof/Arithmetic/PrimeBounds.lean	The totient of twelve times a prime is at least eight
+PRIME	eq:cyclosize	TailProof.even_totient_witness	TailProof/Arithmetic/PrimeBounds.lean	A prime divisor of half the even index yields a totient divisor of size at least eight
+PRIME	eq:cyclosize	TailProof.totient_six_mul_even	TailProof/Arithmetic/PrimeBounds.lean	At an even index of at least three the totient bound improves to eight
+PRIME	lem:prime	TailProof.odd_exception_largest	TailProof/Arithmetic/PrimeBounds.lean	An odd exceptional prime dominates every prime factor of the index
 PRIME	lem:prime	TailProof.B_one	TailProof/Arithmetic/Prime.lean	First integer part is two
 PRIME	lem:prime	TailProof.B_two	TailProof/Arithmetic/Prime.lean	Second integer part is six
 PRIME	lem:prime	TailProof.cyclo_prime_outside	TailProof/Arithmetic/Prime.lean	A prime away from the index for every m at least three

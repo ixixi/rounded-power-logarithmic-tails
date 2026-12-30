@@ -7,6 +7,7 @@ import all TailProof.Arithmetic.DiffK
 import all TailProof.Arithmetic.DiffPeriod
 import all TailProof.Arithmetic.LogIndependent
 import all TailProof.Arithmetic.LogMem
+import all TailProof.Arithmetic.PrimeBounds
 import all TailProof.Choice.Joint
 import all TailProof.Choice.Select
 import all TailProof.Products.Orbit
@@ -71,6 +72,23 @@ private def expectedChoice : Prop :=
 private def expectedSeparation : Prop :=
   Curves.periodField.LinearDisjoint orbitField
 
+private def expectedHalf : Prop :=
+  α < (1 / 2 : ℝ)
+
+private def expectedTwice : Prop :=
+  ∀ {q : ℕ}, q.Prime → 8 ≤ (12 * q).totient
+
+private def expectedDivisor : Prop :=
+  ∀ {m : ℕ}, 3 ≤ m → Even m → ∃ q : ℕ, q.Prime ∧ q ∣ m / 2 ∧
+    (12 * q).totient ∣ (6 * m).totient ∧ 8 ≤ (12 * q).totient
+
+private def expectedEven : Prop :=
+  ∀ {m : ℕ}, 3 ≤ m → Even m → 8 ≤ (6 * m).totient
+
+private def expectedLargest : Prop :=
+  ∀ {p n : ℕ}, 2 < n → p.Prime → Odd p → p ∣ (cycloInt n).natAbs → p ∣ n →
+    IsGreatest {q : ℕ | q.Prime ∧ q ∣ n} p
+
 private def expectedLog : Prop :=
   ∀ (ι : Type) (ℓ : ι → ℂ), (∀ i, Complex.exp (ℓ i) ∈ algebraicClosure ℚ ℂ) →
     LinearIndependent ℚ ℓ → AlgebraicIndependent (algebraicClosure ℚ ℂ) ℓ
@@ -86,14 +104,81 @@ example : expectedValues := productAI
 example : expectedDifferences := differences
 example : expectedChoice := oneOfTwo
 example : expectedSeparation := periodSeparation
+example : expectedHalf := @alpha_lt_half
+example : expectedTwice := @totient_twelve_mul
+example : expectedDivisor := @even_totient_witness
+example : expectedEven := @totient_six_mul_even
+example : expectedLargest := @odd_exception_largest
 example : expectedLog := MixedTate.algebraicIndependent_logarithms
 example : expectedPeriod := @Curves.log_mem_periodField
 
+open Filter NumberField
+
+/- Recover the chain of inequalities from the divisor witness in section 4. -/
+private theorem evenChain {m : ℕ} (hm : 3 ≤ m) (he : Even m) :
+    ∃ q : ℕ, q.Prime ∧ q ∣ m / 2 ∧ (12 * q).totient ∣ (6 * m).totient ∧
+      (12 * q).totient ≤ (6 * m).totient ∧ 8 ≤ (12 * q).totient ∧
+      ((6 * m).totient : ℤ) + 1 < cycloInt (6 * m) := by
+  obtain ⟨q, hq, hdiv, hd, hl⟩ := even_totient_witness hm he
+  have hs := Nat.le_of_dvd (Nat.totient_pos.mpr (show 0 < 6 * m by omega)) hd
+  refine ⟨q, hq, hdiv, hd, hs, hl, ?_⟩
+  have hg := golden_bound _ ((show 6 ≤ 8 by decide).trans (hl.trans hs))
+  have h : (((6 * m).totient : ℕ) : ℝ) + 1 < (cycloInt (6 * m) : ℝ) := by
+    rw [cycloInt_real (by omega)]
+    exact hg.trans_le (mul_le_mul_of_nonneg_left (cycloFactor_lower _ (by omega))
+      (pow_pos Real.goldenRatio_pos _).le)
+  exact_mod_cast h
+
+/- Specialize the definition of the input field in the exact quantifier order
+of section 2, with one polynomial, one variable in each block and denominator one. -/
+private theorem unfoldCondition (x : ℂ) (F : IntermediateField ℚ ℂ)
+    [NumberField F] [IsGalois ℚ F] {C : ℝ} (hC : 0 < C) (D : ℕ)
+    (h : ∀ σ : ℝ, 0 < σ → σ ≤ 1 → ∀ A : ℝ, 1 ≤ A →
+      ∃ (P : MvPolynomial (Unit ⊕ Unit) F) (B : ℝ),
+        MvPolynomial.weightedTotalDegree (Sum.elim (fun _ => 1) (fun _ => 0)) P ≤ D ∧
+        ∀ᶠ N : ℕ in atTop, ∃ y z : F,
+          (z : ℂ) ≠ 0 ∧ IsIntegral ℤ (z : ℂ) ∧ IsIntegral ℤ (z : ℂ)⁻¹ ∧
+          absLogHeight₁ (z : ℂ) ≤ B * N ∧ absLogHeight₁ (y : ℂ) ≤ C * σ * N ∧
+          ‖x - (MvPolynomial.eval (Sum.elim (fun _ => y) (fun _ => z)) P : F)‖ ≤ Real.exp (-A * N)) :
+    x ∈ orbitField := by
+  refine mem_orbitField.mpr ⟨F, inferInstance, inferInstance, 1, by decide, Unit,
+    inferInstance, D, C, hC, ?_⟩
+  intro σ hσ hσ' A hA
+  obtain ⟨P, B, hd, he⟩ := h σ hσ hσ' A hA
+  let U := MvPolynomial.weightedTotalDegree (Sum.elim (fun _ => 0) (fun _ => 1)) P
+  let f : Formula F Unit Unit Unit := ⟨1, fun _ => P⟩
+  rw [eventually_atTop] at he
+  obtain ⟨n, hn⟩ := he
+  choose! y z h using hn
+  refine ⟨Unit, Unit, inferInstance, inferInstance, U, fun _ => f, fun _ => (),
+    fun N _ => y N, fun N _ => z N, fun _ => ⟨BiBound.one, fun _ => ⟨hd, le_rfl⟩⟩, ?_, ?_⟩
+  · intro _
+    refine Or.inl ⟨B, ?_⟩
+    filter_upwards [eventually_ge_atTop n] with N hN
+    obtain ⟨hz, hz', hi, hc, _⟩ := h N hN
+    exact ⟨⟨hz, 0, by simpa, by simpa⟩, hc⟩
+  · filter_upwards [eventually_ge_atTop n] with N hN
+    obtain ⟨_, _, _, _, hy, he⟩ := h N hN
+    refine ⟨fun _ => hy, by simp [f], fun _ => ?_⟩
+    simpa [f, norm_sub_rev] using he
+
 run_cmd do
+  for n in [``unfoldCondition, ``evenChain] do
+    let axs ← collectAxioms n
+    for a in axs do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
+        throwError "Disallowed dependency {a} for {n}"
+    logInfo m!"Specialization {n} uses {axs}"
+
   for (n, statement) in [(``TailsReview.joint_tails, ``expectedExplicit),
       (``joint, ``expectedStrong), (``commonTimes, ``expectedTimes),
       (``finiteSupport, ``expectedSupport), (``productAI, ``expectedValues),
       (``differences, ``expectedDifferences), (``oneOfTwo, ``expectedChoice),
+      (``alpha_lt_half, ``expectedHalf),
+      (``totient_twelve_mul, ``expectedTwice),
+      (``even_totient_witness, ``expectedDivisor),
+      (``totient_six_mul_even, ``expectedEven),
+      (``odd_exception_largest, ``expectedLargest),
       (``periodSeparation, ``expectedSeparation),
       (``MixedTate.algebraicIndependent_logarithms, ``expectedLog),
       (``Curves.log_mem_periodField, ``expectedPeriod)] do
@@ -121,6 +206,11 @@ run_cmd do
       (``independent_logs, [``independent_factors]),
       (``independent_factors, [``independent_integer_parts, ``cancel_unit]),
       (``independent_integer_parts, [``newPrime]),
+      (``alpha_lt_half, [``gamma_add_alpha]),
+      (``totient_twelve_mul, [``Nat.totient_mul_of_prime_of_dvd, ``Nat.totient_mul_of_prime_of_not_dvd]),
+      (``even_totient_witness, [``totient_twelve_mul]),
+      (``totient_six_mul_even, [``even_totient_witness]),
+      (``odd_exception_largest, [``cyclo_order_divides_pm]),
       (``K0_le_orbitField, [``product_mem_field]),
       (``product_mem_field, [``productOrbit]),
       (``retained, [``choose]),
