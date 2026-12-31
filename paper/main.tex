@@ -29,14 +29,15 @@
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-For $\gamma=(3+\sqrt5)/2$ and $m\ge1$ put
+For $\gamma=(3+\sqrt5)/2$ and integers $m\ge1$ put
 $M_m=\prod_{j\ge0}(\lfloor\gamma^{m5^j}\rfloor/\gamma^{m5^j})$.
 For at least one of $m=1,5$, the numbers
 $\pi,\log\gamma,\log5,M_m,\log M_m$ are algebraically independent
 over $\kk$. More generally, keep all $M_d$ with $5\nmid d$.
-Omitting at most one term from each row $(\log M_{d5^r})_{r\ge0}$
-gives joint independence with all these products, even over the
-field generated over $\kk$ by logarithms of algebraic units.
+We can omit at most one real logarithm from each row $(\log M_{d5^r})_{r\ge0}$
+so that the remaining logarithms and all these products are jointly algebraically
+independent even over the field generated over $\kk$ by logarithms
+of algebraic units.
 The retained logarithms are independent over the perturbation
 field $E$ containing every $M_m$. For every $N\ge1$ we may adjoin to $E$
 the differences $\log M_m-\log M_{5m}$ for $1\le m<N$ and keep the
@@ -195,9 +196,9 @@ Figure~\ref{fig:proof} shows how the two arguments meet.
   groupbox/.style={draw=ink,align=center,inner sep=2mm,text width=39mm},
   proofarrow/.style={->,draw=ink,semithick}]
  \node[groupbox] (finite) at (0,0) {Finite shifts\\and a quadratic norm};
- \node[groupbox] (reps) at (53,0) {All $M_d$ independent\\over $k$, then $L_{R,N}$};
+ \node[groupbox] (reps) at (53,0) {$(M_d)_{d\in I}$ independent\\over $k$, then $L_{R,N}$};
  \node[groupbox] (primes) at (0,-25) {A new prime $p_m$\\for every $B_m$};
- \node[groupbox] (diff) at (53,-25) {Differences $z_m$\\ordered by $m$};
+ \node[groupbox] (diff) at (53,-25) {Differences $(z_m)_{m\in J_R}$\\ordered by $m$};
  \node[groupbox] (retain) at (106,-25) {Selected logarithms\\independent over $F_{R,N}$};
  \node[groupbox,fill=ink!6] (joint) at (106,0) {Joint independence\\over $L_{R,N}$};
  \draw[proofarrow] (finite) -- (reps);
@@ -212,8 +213,8 @@ Figure~\ref{fig:proof} shows how the two arguments meet.
 \end{tikzpicture}
 \caption{Read each row from the left. Separation (S) extends
 independence of the representatives to the logarithmic coefficient
-fields. In the lower row, (L) and (S) give independence of the
-differences over $F_{R,1}$. Ordered selection then gives the indicated
+fields. In the lower row, (L) and (S) give independence of
+$(z_m)_{m\in J_R}$ over $F_{R,1}$. Ordered selection then gives the indicated
 logarithms at every threshold $N$ with the same omissions.}
 \label{fig:proof}
 \end{figure}
@@ -994,12 +995,13 @@ one omission per row, equals
  \delta_F(R)=
  \max_{T\subseteq R\times\N,\ T\ \mathrm{finite}}\nu_F(T).
 \]
-The maximum occurs on a finite initial rectangle. Choose any
-transcendence basis of the initial values over $F(Z_R)$ from among
-these values. All rows supplying the basis can be kept intact at the minimum.
+The maximum occurs on a finite initial rectangle.
+Let $B\subseteq R$ be any set of $t_F(R)$ rows for which
+$(y_{i,0})_{i\in B}$ is algebraically independent over $F(Z_R)$.
+The minimum can be attained with every row of $B$ intact.
 \end{theorem}
 \begin{proof}
-Let $B\subseteq R$ index such a basis. Each initial value is
+The chosen initial values form a transcendence basis, so each initial value is
 algebraic over $F(Z_R,y_{i,0}:i\in B)$. Each polynomial witnessing
 this uses just finitely many differences in its coefficients.
 Take $n$ so all those differences have time less than $n$.
@@ -1217,10 +1219,10 @@ For $C=K_R$ we also have
 \]
 \end{theorem}
 \begin{proof}
-The fields $H_N$ increase to $H_\infty$. For each $d\in R$
-and $A\subseteq R$, algebraicity of $Y_{d,0}$ over
-$H_\infty(Y_{e,0}:e\in A)$ is witnessed by a polynomial whose
-coefficients all lie in $H_N(Y_{e,0}:e\in A)$ for some $N$.
+The fields $H_N$ increase to $H_\infty$. Fix $d\in R$ and
+$A\subseteq R$. If $Y_{d,0}$ is algebraic over $H_\infty(Y_{e,0}:e\in A)$,
+a nonzero polynomial witnessing this has all its coefficients in
+$H_N(Y_{e,0}:e\in A)$ for some $N$.
 Transcendence over the larger field persists over the smaller fields.
 There are only finitely many such tests. Thus beyond one threshold
 the algebraic matroids on the initial values over $H_N$ and
