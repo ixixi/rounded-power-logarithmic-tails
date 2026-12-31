@@ -4,6 +4,8 @@
 
 [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Statement and declaration map](checks/Claims.tsv)
 
+**Lean 4 formalization.** All six theorems, fourteen lemmas and six corollaries in the paper are [proved in Lean 4](checks/Claims.tsv). The proofs use at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. None relies on an unproved external theorem.
+
 OpenAI Codex developed the Lean proofs and assisted with the mathematical arguments and the English manuscript.
 
 ## The result
@@ -38,7 +40,7 @@ Sections 8 and 9 express the minimum number of omissions in terms of the rank of
 
 ## Lean entry points
 
-The Lean 4 proofs of Theorems 1.1 and 1.3 assume no unproved external theorem. The [companion library](#dependencies-and-checks) supplies proofs of separation and the logarithm theorem. The transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The proof of [joint independence](TailProof/Arithmetic/DiffFinal.lean#L25-L37) draws on the [companion library](#dependencies-and-checks). The [separation theorem](https://github.com/ixixi/relative-subspace-approximation/blob/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280/OrbitProof/Library.lean#L21-L25) gives linear disjointness of the field of curve periods and the perturbation field over $k$. The [differences between adjacent logarithmic tails](TailProof/Arithmetic/DiffBase.lean#L12-L20) have algebraic exponentials. The [logarithm theorem](https://github.com/ixixi/relative-subspace-approximation/blob/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280/vendor/oai/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean#L15-L19) then turns their rational linear independence into algebraic independence over $k$.
 
 Use `import TailProof`. The [full map](checks/Claims.tsv) gives the TeX label, Lean declaration, source file and role of every named result. The main declarations are in the `TailProof` namespace.
 
