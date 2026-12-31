@@ -36,6 +36,44 @@ import all TailProof.Products.ValueApprox
 import all TailProof.Products.ValueDimension
 import all TailProof.Products.ValueEstimate
 import all TailProof.Products.ValueLinear
+import all TailProof.Coefficients.Basic
+import all TailProof.Coefficients.Boundary
+import all TailProof.Coefficients.Decomposition
+import all TailProof.Coefficients.Final
+import all TailProof.Coefficients.Primes
+import all TailProof.Coefficients.Roots
+import all TailProof.Coefficients.Triangular
+import all TailProof.Deficit.Disjoint
+import all TailProof.Deficit.Growing
+import all TailProof.Deficit.Rank
+import all TailProof.Deficit.Schedule
+import all TailProof.Deficit.Sharp
+import all TailProof.Deficit.Split
+import all TailProof.Deficit.Stabilization
+import all TailProof.Deficit.Stable
+import all TailProof.Deficit.Total
+import all TailProof.Deficit.Triangular
+import all TailProof.Five.Final
+import all TailProof.Five.Pair
+import all TailProof.Five.Triple
+import all TailProof.Norm.Log
+import all TailProof.Norm.Root
+import all TailProof.Norm.Value
+import all TailProof.Optimal.Bound
+import all TailProof.Optimal.Compact
+import all TailProof.Optimal.Exact
+import all TailProof.Optimal.Finite
+import all TailProof.Optimal.Growing
+import all TailProof.Optimal.Matroid
+import all TailProof.Optimal.Protected
+import all TailProof.Optimal.Rank
+import all TailProof.Ordered.Basic
+import all TailProof.Ordered.Final
+import all TailProof.Ordered.Rays
+import all TailProof.Ordered.Select
+import all TailProof.Products.Comparisons
+import all TailProof.Protected.Examples
+import all TailProof.Protected.Matroid
 import Lean
 
 /-! Audit every declaration contributed by this package in the import closure.
@@ -103,7 +141,9 @@ run_cmd do
     if mapped.contains name.toName then logError m!"Duplicate declaration {name}"
     mapped := mapped.insert name.toName
   for id in ["FLOOR", "MEM", "PRIME", "LOG", "LOGMEM", "DIFFK", "DIFF",
-      "FUNC", "VALUE", "SELECT", "RETAIN", "JOINT", "TIME", "SUPPORT"] do
+      "FUNC", "VALUE", "SELECT", "RETAIN", "JOINT", "TIME", "SUPPORT",
+      "NORM", "FIELDS", "ORDER", "GROWING", "FIVE", "OPTIMAL", "PROTECT",
+      "DEFICIT", "STABLE"] do
     unless ids.contains id do logError m!"Incomplete inventory: {id}"
   for part in (tex.splitOn "\\label{").drop 1 do
     let label := ((part.splitOn "}").headD "")

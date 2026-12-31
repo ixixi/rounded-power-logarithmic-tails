@@ -256,7 +256,7 @@ RETAIN	thm:joint	TailProof.retainedLogs	TailProof/Arithmetic/DiffFinal.lean	The 
 RETAIN	thm:joint	TailProof.Kept	TailProof/Choice/Joint.lean	Labels surviving the optional omissions
 RETAIN	thm:joint	TailProof.retained	TailProof/Choice/Joint.lean	From independent adjacent differences to retained logarithms over the same field
 JOINT	thm:joint	TailProof.joint	TailProof/Arithmetic/DiffFinal.lean	One global choice works over the perturbation field and in the joint indexed family
-JOINT	fig:proof	TailProof.joint_over_products	TailProof/Arithmetic/DiffPeriod.lean	Separation for the representative field and independence of factor logarithms suffice
+JOINT	thm:joint	TailProof.joint_over_products	TailProof/Arithmetic/DiffPeriod.lean	Separation for the representative field and independence of factor logarithms suffice
 JOINT	thm:joint	TailProof.joint_over_orbit	TailProof/Arithmetic/DiffPeriod.lean	Separation for the full perturbation field gives one simultaneous choice over both fields
 JOINT	thm:joint	TailProof.jointFamily	TailProof/Choice/Joint.lean	The sum-indexed product and logarithm family
 JOINT	thm:joint	TailProof.jointOfIncrements	TailProof/Choice/Joint.lean	Combine value and difference independence over the two coefficient fields
@@ -282,3 +282,195 @@ SUPPORT	cor:support	TailProof.maximalDeficiency	TailProof/Choice/Support.lean	Th
 SUPPORT	cor:support	TailProof.boundDeficiency	TailProof/Choice/Support.lean	The number of omitted labels bounds deficiency
 SUPPORT	cor:support	TailProof.rowLogs	TailProof/Choice/Support.lean	The family of all logarithms in the specified finite set of rows
 SUPPORT	cor:support	TailProof.support	TailProof/Choice/Support.lean	A common finite support, rank formula, independence over its field and deficiency at most the row count
+FUNC	lem:func	TailProof.orbitEntry_ne_zero	TailProof/Products/Comparisons.lean	Nonvanishing of every diagonal multiplier along the fifth-power orbit
+PRIME	lem:prime	TailProof.lehmer_roots	TailProof/Products/Comparisons.lean	Factorization of the real Lehmer polynomial with parameters (5,1) and its root ratio
+VALUE	thm:value	TailProof.exp_Y_transcendental	TailProof/Products/Comparisons.lean	Every exponential of a real tail logarithm is transcendental over the algebraic numbers
+NORM	lem:norm	TailProof.normVal	TailProof/Norm/Value.lean	Rational norm valuation divided by the degree of the simple field
+NORM	lem:norm	TailProof.normVal_eq	TailProof/Norm/Value.lean	Computation in every containing number field by transitivity of norms and degrees
+NORM	lem:norm	TailProof.normVal_mul	TailProof/Norm/Value.lean	Additivity on products of nonzero algebraic numbers
+NORM	lem:norm	TailProof.normVal_rat	TailProof/Norm/Value.lean	Agreement with the usual valuation of a rational number
+NORM	lem:norm	TailProof.normVal_unit	TailProof/Norm/Value.lean	Vanishing on algebraic units
+NORM	lem:norm	TailProof.padicValNat_of_lt	TailProof/Norm/Value.lean	Vanishing of an integer valuation above the integer
+NORM	lem:norm	TailProof.normVal_finite	TailProof/Norm/Value.lean	Finite support of the normalized norm valuations
+NORM	lem:norm	TailProof.algLogs	TailProof/Norm/Log.lean	Rational vector space of all logarithms of nonzero algebraic numbers
+NORM	lem:norm	TailProof.mem_algLogs	TailProof/Norm/Log.lean	Membership characterized by an algebraic exponential
+NORM	lem:norm	TailProof.logVal	TailProof/Norm/Log.lean	Rational linear functional induced by a prime valuation
+NORM	lem:norm	TailProof.logVal_apply	TailProof/Norm/Log.lean	Normalized norm valuation of the exponential
+NORM	lem:norm	TailProof.logVal_finite	TailProof/Norm/Log.lean	Finite prime support for every logarithm
+NORM	lem:norm	TailProof.logVal_rat	TailProof/Norm/Log.lean	Value on any logarithm of a nonzero rational number
+NORM	lem:norm	TailProof.logVal_unit	TailProof/Norm/Log.lean	Vanishing on all branches for algebraic units
+NORM	lem:coefficients	TailProof.logVal_gamma	TailProof/Norm/Log.lean	Vanishing on all logarithms of the quadratic unit
+NORM	lem:coefficients	TailProof.logVal_a	TailProof/Norm/Log.lean	Valuation of any logarithm of a normalized factor equals the valuation of the integer part
+NORM	lem:coefficients	TailProof.minpoly_of_int_root	TailProof/Norm/Root.lean	Normalization over the rationals of an irreducible integral polynomial with a complex root
+NORM	lem:coefficients	TailProof.norm_of_int_root	TailProof/Norm/Root.lean	Signed quotient of the outer coefficients as the norm in the simple field
+NORM	lem:coefficients	TailProof.logVal_root	TailProof/Norm/Root.lean	Vanishing above the absolute values of both outer coefficients
+PRIME	lem:prime	TailProof.exists_factor_prime	TailProof/Coefficients/Primes.lean	Choice of the primes at the two small indices and from the cyclotomic factors thereafter
+PRIME	lem:prime	TailProof.factorPrime	TailProof/Coefficients/Primes.lean	One fixed new prime per positive index
+PRIME	lem:prime	TailProof.factorPrime_prime	TailProof/Coefficients/Primes.lean	Primality of the selected divisors
+PRIME	lem:prime	TailProof.factorPrime_dvd	TailProof/Coefficients/Primes.lean	Divisibility of the integer part at the selected index
+PRIME	lem:prime	TailProof.factorPrime_fresh	TailProof/Coefficients/Primes.lean	Exclusion from every earlier positive integer part
+PRIME	lem:prime	TailProof.factorPrime_injective	TailProof/Coefficients/Primes.lean	Distinctness of the selected primes
+PRIME	lem:prime	TailProof.factorPrime_order	TailProof/Coefficients/Primes.lean	Order divides the prime minus one or the prime plus one
+PRIME	lem:prime	TailProof.factorPrime_lower	TailProof/Coefficients/Primes.lean	Lower bound of six times the index minus one from index three
+PRIME	lem:prime	TailProof.factorPrime_ne_five	TailProof/Coefficients/Primes.lean	Exclusion of the prime five at every index
+FIELDS	lem:coefficients	TailProof.Triangular.cut	TailProof/Coefficients/Triangular.lean	Rational subspace cut out by the linear forms at and above a threshold
+FIELDS	lem:coefficients	TailProof.Triangular.cut_mono	TailProof/Coefficients/Triangular.lean	Monotonicity of the rational subspaces
+FIELDS	lem:triangular	TailProof.Triangular.cut_eq	TailProof/Coefficients/Triangular.lean	Elimination of the highest permitted label including gaps
+FIELDS	lem:triangular	TailProof.Triangular.disjoint	TailProof/Coefficients/Triangular.lean	Largest nonzero label detects a nonzero combination modulo the kernel
+FIELDS	lem:coefficients	TailProof.factorVal	TailProof/Coefficients/Basic.lean	Rational linear form at the new prime of a positive index
+FIELDS	lem:coefficients	TailProof.factorLog	TailProof/Coefficients/Basic.lean	Logarithm of the normalized factor as an element of the logarithm space
+FIELDS	lem:coefficients	TailProof.factorVal_apply	TailProof/Coefficients/Basic.lean	Valuation of a normalized factor from its integer part
+FIELDS	lem:coefficients	TailProof.factorVal_zero	TailProof/Coefficients/Basic.lean	Triangular vanishing below each selected label
+FIELDS	lem:coefficients	TailProof.factorVal_pos	TailProof/Coefficients/Basic.lean	Strict positivity on the diagonal
+FIELDS	lem:coefficients	TailProof.rowFactor	TailProof/Coefficients/Basic.lean	Positive label of an edge in a chosen set of rows
+FIELDS	lem:coefficients	TailProof.rowFactor_injective	TailProof/Coefficients/Basic.lean	Injectivity of labels after restricting the rows
+FIELDS	lem:coefficients	TailProof.logSpace	TailProof/Coefficients/Basic.lean	Subspace of logarithms cut out by the selected norm valuations
+FIELDS	lem:coefficients	TailProof.logField	TailProof/Coefficients/Basic.lean	Field generated over the algebraic numbers by the logarithms passing the tests
+FIELDS	lem:coefficients	TailProof.mixedField	TailProof/Coefficients/Basic.lean	Compositum with the perturbation field
+FIELDS	lem:coefficients	TailProof.logField_mono	TailProof/Coefficients/Basic.lean	Increasing logarithmic coefficient fields
+FIELDS	lem:coefficients	TailProof.logField_le_period	TailProof/Coefficients/Basic.lean	Inclusion in the period field
+FIELDS	lem:coefficients	TailProof.logSpace_mem	TailProof/Coefficients/Basic.lean	Inclusion of every tested logarithm in the generated field
+FIELDS	lem:coefficients	TailProof.logFactor_mem_logField	TailProof/Coefficients/Basic.lean	All earlier normalized logarithms belong even for rows outside the chosen set
+FIELDS	lem:coefficients	TailProof.unit_mem_logField	TailProof/Coefficients/Basic.lean	Every branch of every algebraic unit passes every cut
+FIELDS	lem:coefficients	TailProof.log_gamma_mem_logField	TailProof/Coefficients/Basic.lean	Membership of the logarithm of the quadratic unit
+FIELDS	lem:coefficients	TailProof.pi_mem_logField	TailProof/Coefficients/Basic.lean	Membership of pi via a logarithm of minus one
+FIELDS	lem:coefficients	TailProof.natLog_mem_logField	TailProof/Coefficients/Basic.lean	Membership criterion for logarithms of positive integers
+FIELDS	lem:coefficients	TailProof.log_five_mem_logField	TailProof/Coefficients/Basic.lean	Membership of the logarithm of five at every cut
+FIELDS	lem:coefficients	TailProof.smallLog_mem_logField	TailProof/Coefficients/Basic.lean	Logarithms of all positive integers strictly below the stated bound
+FIELDS	lem:coefficients	TailProof.normSupport_mem_logField	TailProof/Coefficients/Basic.lean	All branches under the strict bound on the norm support
+FIELDS	lem:coefficients	TailProof.root_mem_logField	TailProof/Coefficients/Roots.lean	All branches of nonzero roots under the two extreme coefficient bounds
+FIELDS	lem:coefficients	TailProof.logSpace_exhaustive	TailProof/Coefficients/Decomposition.lean	Every algebraic logarithm passes a sufficiently large cut
+FIELDS	lem:coefficients	TailProof.iSup_logField	TailProof/Coefficients/Decomposition.lean	Supremum equals the field of all algebraic logarithms
+FIELDS	lem:coefficients	TailProof.iUnion_logField	TailProof/Coefficients/Decomposition.lean	Setwise union equals the field of all algebraic logarithms
+FIELDS	lem:triangular	TailProof.logSpace_eq	TailProof/Coefficients/Decomposition.lean	The subspace at a finite cut is the sum of the initial kernel and the earlier span
+FIELDS	lem:triangular	TailProof.logSpace_compl	TailProof/Coefficients/Decomposition.lean	Complementarity in the full space of logarithms
+FIELDS	lem:triangular	TailProof.logSpace_disjoint	TailProof/Coefficients/Decomposition.lean	Disjointness of the two summands at every finite cut
+FIELDS	lem:triangular	TailProof.log_span_mem	TailProof/Coefficients/Decomposition.lean	A field containing the generators contains their rational span
+FIELDS	lem:triangular	TailProof.logField_of_span	TailProof/Coefficients/Decomposition.lean	A spanning family of the tested subspace generates the logarithmic field
+FIELDS	lem:triangular	TailProof.rowFactor_eq_diff	TailProof/Coefficients/Decomposition.lean	Identification of the labelled factors and the adjacent differences
+FIELDS	lem:triangular	TailProof.logField_eq	TailProof/Coefficients/Decomposition.lean	Field at a cut generated over the first one by the earlier differences
+FIELDS	lem:triangular	TailProof.sup_logField_eq	TailProof/Coefficients/Decomposition.lean	The same equality after adjoining a fixed field
+FIELDS	lem:triangular	TailProof.mixedField_eq	TailProof/Coefficients/Decomposition.lean	Field equality over the perturbation field
+FIELDS	lem:triangular	TailProof.sup_logField_top_eq	TailProof/Coefficients/Decomposition.lean	Adjoining all differences to the initial field exhausts the limiting compositum
+FIELDS	fig:proof	TailProof.logField_productAI	TailProof/Coefficients/Final.lean	All representative products remain independent over each logarithmic field
+FIELDS	lem:triangular	TailProof.independent_algLogs	TailProof/Coefficients/Final.lean	Independence of rationally independent logarithms over any subfield of the perturbation field containing the algebraic numbers
+FIELDS	lem:triangular	TailProof.sup_differences	TailProof/Coefficients/Final.lean	Independence of the labelled differences over the first compositum
+FIELDS	fig:proof	TailProof.mixed_differences	TailProof/Coefficients/Final.lean	Independence over the first compositum with the perturbation field
+FIELDS	lem:triangular	TailProof.late_differences	TailProof/Coefficients/Final.lean	Independence of all later differences over the compositum at any threshold
+FIELDS	ex:seventeen	TailProof.log_sixteen_mem	TailProof/Coefficients/Boundary.lean	The integer logarithm just below the bound belongs at the third cut
+FIELDS	ex:seventeen	TailProof.B_three	TailProof/Coefficients/Boundary.lean	The integer part at the third index is seventeen
+FIELDS	ex:seventeen	TailProof.mixedField_three	TailProof/Coefficients/Boundary.lean	At the third cut exactly the first two differences are adjoined to the initial compositum
+FIELDS	ex:seventeen	TailProof.log_seventeen_notMem	TailProof/Coefficients/Boundary.lean	The logarithm of seventeen is excluded at the third cut for all rows together
+ORDER	lem:ordered	TailProof.finiteOrderedEndpoints	TailProof/Ordered/Select.lean	Replace finitely many differences in decreasing order and preserve independence at every cut
+ORDER	lem:ordered	TailProof.orderedCuts	TailProof/Ordered/Select.lean	Compactness yields one choice with independent mixed families at every cut
+ORDER	lem:ordered	TailProof.orderedEndpoints	TailProof/Ordered/Select.lean	All selected endpoints above each cut are independent over any earlier differences
+ORDER	lem:ordered	TailProof.protectedVertices	TailProof/Ordered/Rays.lean	Extra initial edges force full coverage of the designated rows
+ORDER	lem:ordered	TailProof.chooseOrderedProtected	TailProof/Ordered/Rays.lean	Protect independent initial values while choosing omissions for all cuts on all rays
+ORDER	lem:ordered	TailProof.chooseProtected	TailProof/Ordered/Rays.lean	Keep the designated rays intact over a fixed base field
+GROWING	thm:growing	TailProof.OrderedKept	TailProof/Ordered/Basic.lean	Retained labels whose incident edges all meet the threshold
+GROWING	thm:growing	TailProof.orderedLogs	TailProof/Ordered/Basic.lean	Logarithms at the retained labels above the cut
+GROWING	thm:growing	TailProof.orderedFamily	TailProof/Ordered/Basic.lean	All representative products together with the retained logarithms above the cut
+GROWING	fig:proof	TailProof.appendRepresentatives	TailProof/Ordered/Final.lean	Combine the logarithms with all representatives over the logarithmic field
+GROWING	thm:growing	TailProof.orderedLogsProtected	TailProof/Ordered/Final.lean	Simultaneous selection with designated rows over an intermediate field of the perturbation field
+GROWING	thm:growing	TailProof.orderedJointProtected	TailProof/Ordered/Final.lean	Protected logarithmic tails over the mixed fields together with joint independence over the logarithmic fields
+GROWING	thm:growing	TailProof.orderedJoint	TailProof/Ordered/Final.lean	One choice of omissions for all positive thresholds and both independence assertions
+GROWING	cor:single	TailProof.pairAtCut	TailProof/Ordered/Final.lean	Scale the representative at a retained vertex to get an independent pair
+GROWING	cor:single	TailProof.singleCut_eq_div	TailProof/Ordered/Final.lean	At positive time the threshold equals one fifth of the index
+GROWING	cor:single	TailProof.singleRow	TailProof/Ordered/Final.lean	All surviving pairs are independent at their own thresholds and at least one of the first two times survives
+FIVE	cor:five	TailProof.threeLinearIndependent	TailProof/Five/Triple.lean	Rational linear independence of i pi, log gamma and log 5
+FIVE	cor:five	TailProof.threeIndependent	TailProof/Five/Triple.lean	Algebraic independence of pi, log gamma and log 5 over the algebraic numbers
+FIVE	cor:five	TailProof.translateIndependent	TailProof/Five/Pair.lean	Translation of the entries by ground-field constants preserves independence
+FIVE	cor:five	TailProof.changePair	TailProof/Five/Pair.lean	Nonzero scaling of one entry and translation of the other over an intermediate field
+FIVE	cor:five	TailProof.orderedFirstPair	TailProof/Five/Final.lean	The threshold-one family yields the first-row pair at index 1 or 5 over the same field
+FIVE	cor:five	TailProof.fiveOfPair	TailProof/Five/Pair.lean	Combining the independent triple with a pair independent over a field containing the triple
+FIVE	cor:five	TailProof.fiveIndependent	TailProof/Five/Final.lean	One fixed index among 1 and 5 works for the original five numbers and for every algebraic unit and every complex logarithm of its product with the selected value
+OPTIMAL	thm:optimal	TailProof.rectangleBound	TailProof/Optimal/Bound.lean	A finite initial rectangle witnesses the lower bound for nullity
+OPTIMAL	thm:optimal	TailProof.omissionsCount	TailProof/Optimal/Bound.lean	Counting deleted labels by the rows with a deletion
+OPTIMAL	thm:optimal	TailProof.omissionsLowerBound	TailProof/Optimal/Bound.lean	Necessary number of omissions for any independent remainder
+PROTECT	thm:protect	TailProof.simultaneousProtection	TailProof/Optimal/Compact.lean	Compactness for deletion choices in a finitary matroid
+PROTECT	thm:protect	TailProof.encodeOmissions	TailProof/Optimal/Compact.lean	Encoding exactly the deleted vertices as rowwise options
+OPTIMAL	thm:optimal	TailProof.countOfProtected	TailProof/Optimal/Exact.lean	Protecting as many rows as the initial rank forces optimality
+OPTIMAL	thm:optimal	TailProof.optimalOmissionsProtecting	TailProof/Optimal/Exact.lean	An optimum retaining all rows of any prescribed basis
+OPTIMAL	thm:optimal	TailProof.optimalOmissions	TailProof/Optimal/Exact.lean	Existence at the exact minimum
+OPTIMAL	thm:optimal	TailProof.maximumNullity	TailProof/Optimal/Exact.lean	Equality with the largest finite nullity and attainment on an initial rectangle
+PROTECT	thm:protect	TailProof.labelNullity	TailProof/Optimal/Finite.lean	Natural-valued nullity of a finite set
+PROTECT	thm:protect	TailProof.castLabelNullity	TailProof/Optimal/Finite.lean	Nullity agrees with extended rank subtraction on finite sets
+PROTECT	thm:protect	TailProof.labelNullity_zero	TailProof/Optimal/Finite.lean	Zero nullity characterizes finite independent sets
+PROTECT	thm:protect	TailProof.labelNullity_supermodular	TailProof/Optimal/Finite.lean	Supermodularity of finite nullity
+PROTECT	thm:protect	TailProof.finiteProtection	TailProof/Optimal/Finite.lean	Deleting one label in a smallest tight set preserves every required inequality
+GROWING	cor:minimum	TailProof.orderedAtOne	TailProof/Optimal/Growing.lean	At threshold one all retained labels are eligible
+GROWING	cor:minimum	TailProof.headRank_eq_allLogs	TailProof/Optimal/Growing.lean	Initial rank over the full logarithmic field
+GROWING	cor:minimum	TailProof.orderedLogsOptimal	TailProof/Optimal/Growing.lean	Simultaneous attainment for any intermediate coefficient field inside the orbit field
+GROWING	cor:minimum	TailProof.orderedLogsLowerBound	TailProof/Optimal/Growing.lean	The first threshold forces the lower bound on total omissions
+GROWING	cor:minimum	TailProof.orderedJointOptimal	TailProof/Optimal/Growing.lean	A common optimum preserving joint independence at every positive threshold
+PROTECT	thm:protect	TailProof.headRank_univ	TailProof/Optimal/Matroid.lean	The unrestricted initial rank agrees with restriction to the full set
+PROTECT	thm:protect	TailProof.protectionMatroid	TailProof/Optimal/Matroid.lean	Matroid of feasible protected sets and its rank on each subset
+PROTECT	thm:protect	TailProof.optimalProtection	TailProof/Optimal/Matroid.lean	Extension of any feasible protection to a minimum omission scheme
+PROTECT	thm:protect	TailProof.rowNullity	TailProof/Optimal/Protected.lean	Exact maximum finite nullity in each finite row restriction
+PROTECT	thm:protect	TailProof.headRank_subset_le	TailProof/Optimal/Protected.lean	The initial rank of a restriction is at most its row count
+PROTECT	thm:protect	TailProof.headRank_submodular	TailProof/Optimal/Protected.lean	Submodularity with the coefficient field varying by restriction
+PROTECT	thm:protect	TailProof.protectionCriterion	TailProof/Optimal/Protected.lean	Necessary and sufficient conditions on all finite row sets
+OPTIMAL	thm:optimal	TailProof.labelledRank	TailProof/Optimal/Rank.lean	The labelled cardinal rank is the transcendence degree of the generated field
+OPTIMAL	thm:optimal	TailProof.differenceField	TailProof/Optimal/Rank.lean	Base field with all adjacent differences adjoined
+OPTIMAL	thm:optimal	TailProof.headRank	TailProof/Optimal/Rank.lean	Transcendence degree of the initial values over the difference field
+OPTIMAL	thm:optimal	TailProof.headRank_eq	TailProof/Optimal/Rank.lean	Rank as cardinality of a labelled basis
+OPTIMAL	thm:optimal	TailProof.headBasis	TailProof/Optimal/Rank.lean	Existence of an independent subfamily attaining the initial rank
+OPTIMAL	thm:optimal	TailProof.headRank_le	TailProof/Optimal/Rank.lean	The initial rank is bounded by the number of rows
+PROTECT	thm:protect	TailProof.protection_supersets	TailProof/Protected/Matroid.lean	Sufficiency of the inequalities on supersets
+PROTECT	thm:protect	TailProof.protection_closure	TailProof/Protected/Matroid.lean	Extension outside a maximal tight superset
+PROTECT	thm:protect	TailProof.protectedMatroid	TailProof/Protected/Matroid.lean	Matroid given by a submodular bound on intersections
+PROTECT	thm:protect	TailProof.protectedMatroid_ground	TailProof/Protected/Matroid.lean	Ground set of all rows
+PROTECT	thm:protect	TailProof.protectedMatroid_indep_iff	TailProof/Protected/Matroid.lean	Independence criterion by intersection inequalities
+PROTECT	thm:protect	TailProof.protectedMatroid_rk	TailProof/Protected/Matroid.lean	Rank as the minimum over supersets
+PROTECT	thm:protect	TailProof.protectedMatroid_rk_univ	TailProof/Protected/Matroid.lean	Rank of the full row set
+PROTECT	ex:cross	TailProof.Examples.headRank_zero_of_mem	TailProof/Protected/Examples.lean	Zero rank for heads in the difference field
+PROTECT	ex:cross	TailProof.Examples.all_omitted_of_rank_zero	TailProof/Protected/Examples.lean	Necessity of an omission in each row at rank zero
+PROTECT	ex:cross	TailProof.Examples.independent_running	TailProof/Protected/Examples.lean	Reconstruction from an independent head and differences
+PROTECT	ex:cross	TailProof.Examples.headRank_singleton	TailProof/Protected/Examples.lean	Rank of a single independent row
+PROTECT	ex:cross	TailProof.Examples.crossed_heads	TailProof/Protected/Examples.lean	Two separately independent rows needing two omissions
+PROTECT	ex:gap	TailProof.Examples.independent_gap_steps	TailProof/Protected/Examples.lean	Independent differences with a doubled first value
+PROTECT	ex:gap	TailProof.Examples.one_row_gap	TailProof/Protected/Examples.lean	Transcendental values at all times with one necessary omission
+DEFICIT	cor:time	TailProof.trdegAdjoin_le	TailProof/Deficit/Rank.lean	The transcendence degree of a generated field is bounded by the number of labels.
+DEFICIT	cor:time	TailProof.card_le_trdegAdjoin	TailProof/Deficit/Rank.lean	An independent subfamily bounds the finite transcendence degree from below.
+STABLE	thm:stable	TailProof.eventually_algebraic	TailProof/Deficit/Rank.lean	A relation over an increasing union descends to all sufficiently large stages.
+STABLE	thm:stable	TailProof.algebraic_descends	TailProof/Deficit/Rank.lean	A relation over an increasing union descends to a single finite stage.
+DEFICIT	cor:time	TailProof.timeDeficit	TailProof/Deficit/Total.lean	Loss of transcendence degree in a simultaneous tuple.
+DEFICIT	cor:time	TailProof.timeSlice	TailProof/Deficit/Total.lean	Representative products and the logarithms retained at one time.
+DEFICIT	cor:time	TailProof.timeDeficit_le	TailProof/Deficit/Total.lean	The loss at one time is at most the number of omissions there.
+DEFICIT	cor:time	TailProof.totalDeficit_of_slices	TailProof/Deficit/Total.lean	The number of omitted rows bounds the total loss even when the field varies.
+DEFICIT	cor:time	TailProof.totalDeficit	TailProof/Deficit/Total.lean	The total loss over arbitrary common times is at most the number of rows.
+STABLE	thm:stable	TailProof.independentOverSubfield	TailProof/Deficit/Stabilization.lean	Independence descends along inclusions of intermediate fields.
+STABLE	thm:stable	TailProof.eventually_labelled_eq	TailProof/Deficit/Stabilization.lean	The whole algebraic matroid on finitely many labels stabilizes.
+STABLE	thm:stable	TailProof.trdegAdjoin_union	TailProof/Deficit/Stabilization.lean	Additivity of transcendence degree for successive adjunctions.
+STABLE	thm:stable	TailProof.independentOverBasis	TailProof/Deficit/Stabilization.lean	Independence over a basis persists over the field generated by all labels.
+STABLE	thm:stable	TailProof.independentOverHeads	TailProof/Deficit/Stabilization.lean	Independent entries of the limiting field stay independent after adjoining the initial values at a stage of stabilization.
+STABLE	thm:stable	TailProof.vertex_mem_without_edge	TailProof/Deficit/Triangular.lean	Earlier vertices are generated without a specified difference.
+STABLE	thm:stable	TailProof.independentRightVertices	TailProof/Deficit/Triangular.lean	Passing from selected differences to their right endpoints by induction on the latest time.
+STABLE	thm:stable	TailProof.splitRank	TailProof/Deficit/Split.lean	A rank formula for translated initial values and independent late vertices.
+STABLE	thm:stable	TailProof.lateAt	TailProof/Deficit/Stable.lean	Vertices with edge index at least five times the threshold.
+STABLE	thm:stable	TailProof.earlyRows	TailProof/Deficit/Stable.lean	Rows represented among the other vertices.
+STABLE	thm:stable	TailProof.finalHeadRank	TailProof/Deficit/Stable.lean	Transcendence degree of specified initial values over the fixed limiting field.
+STABLE	thm:stable	TailProof.earlierDifference	TailProof/Deficit/Stable.lean	Every earlier difference lies in the coefficient field.
+STABLE	thm:stable	TailProof.earlyTranslate	TailProof/Deficit/Stable.lean	Each early vertex is a translate of its initial value.
+STABLE	thm:stable	TailProof.lateAt_right	TailProof/Deficit/Stable.lean	Each late vertex is the right endpoint of an active edge above the row threshold.
+STABLE	thm:stable	TailProof.stableRank	TailProof/Deficit/Stable.lean	One threshold gives the rank formula for every finite subset of the array.
+DEFICIT	cor:sharp	TailProof.representatives	TailProof/Deficit/Sharp.lean	The representative products in the specified rows.
+DEFICIT	cor:sharp	TailProof.representativeField	TailProof/Deficit/Sharp.lean	The field generated by the specified representative products.
+DEFICIT	cor:sharp	TailProof.representativeField_le	TailProof/Deficit/Sharp.lean	Inclusion in the field generated by all representative products.
+DEFICIT	cor:sharp	TailProof.timeSlice_of_adjoin	TailProof/Deficit/Sharp.lean	Appending representative products to the retained logarithms.
+DEFICIT	cor:sharp	TailProof.deficitOver	TailProof/Deficit/Sharp.lean	Bound for any intermediate field between the specified products and the orbit field.
+DEFICIT	cor:sharp	TailProof.sharpDeficit	TailProof/Deficit/Sharp.lean	Bound by the optimal loss over the field of the specified products.
+DEFICIT	cor:sharp	TailProof.headRank_antitone	TailProof/Deficit/Sharp.lean	Enlarging the base field cannot increase the rank over all differences.
+DEFICIT	cor:sharp	TailProof.disjointNullities	TailProof/Deficit/Disjoint.lean	The sum of nullities on disjoint sets is bounded by the nullity of the union.
+DEFICIT	cor:sharp	TailProof.disjointDeficit	TailProof/Deficit/Disjoint.lean	The optimal number of omissions bounds the total loss on disjoint finite windows.
+DEFICIT	cor:sharp	TailProof.sampled	TailProof/Deficit/Schedule.lean	Products and logarithms sampled at possibly different times in different rows.
+DEFICIT	cor:sharp	TailProof.sampledField	TailProof/Deficit/Schedule.lean	The sampled products can be replaced by representatives in the generated field.
+DEFICIT	cor:sharp	TailProof.sampledDeficit	TailProof/Deficit/Schedule.lean	The loss of the sampled tuple equals that of the sampled logarithms over the representative field.
+DEFICIT	cor:sharp	TailProof.resampledDeficit	TailProof/Deficit/Schedule.lean	The same bound holds under a separate injective change of times in each row.
+DEFICIT	cor:sharp	TailProof.deficitFrequency	TailProof/Deficit/Schedule.lean	A bound for the frequency of a loss of at least a given positive multiplicity.
+DEFICIT	cor:sharp	TailProof.logField_representatives	TailProof/Deficit/Growing.lean	Adjoining the specified representatives gives the compositum with their field.
+DEFICIT	cor:sharp	TailProof.representativesIndependent	TailProof/Deficit/Growing.lean	The specified representatives are independent over every logarithmic coefficient field.
+DEFICIT	cor:sharp	TailProof.growingDeficitOver	TailProof/Deficit/Growing.lean	Bound for any admissible schedule of thresholds and any intermediate field containing the specified products.
+DEFICIT	cor:sharp	TailProof.growingDeficitAt	TailProof/Deficit/Growing.lean	The common threshold gives the bound with rank over the entire limiting logarithmic field.
+DEFICIT	cor:sharp	TailProof.growingDeficit	TailProof/Deficit/Growing.lean	Improved bound at the common threshold with the smallest specified row.
+STABLE	thm:stable	TailProof.stableRankWithProducts	TailProof/Deficit/Growing.lean	Adjoining the specified products adds one degree per row to the stable formula.

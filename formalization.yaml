@@ -5,6 +5,7 @@ project:
     For products formed from normalized integer parts of powers of a quadratic unit,
     the proof retains every representative product and all logarithmic tails except
     at most one per row, with one choice working simultaneously across all rows.
+    The ordered choice works over a growing sequence of coefficient fields.
   authors:
     - Yuri Odagiri
 classification:
@@ -41,8 +42,8 @@ alignment:
 status:
   scope: >-
     The comparison concerns the explicit joint indexed family in Theorem 1.1.
-    Separate checks cover the perturbation field, the exceptional times and the finite
-    support of minimal dependencies. The comparison specification is isolated from
+    Separate checks cover the growing fields, the five-number alternative,
+    optimal omissions, rank and deficit formulas and finite circuit support. The comparison specification is isolated from
     the proof and the checks.
   sorry_count: 0
   sorry_in_definitions: 0

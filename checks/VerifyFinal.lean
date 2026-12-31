@@ -15,6 +15,44 @@ import all TailProof.Products.Value
 import all OrbitProof.Library
 import all OAI.NumberTheory.Transcendence.Curves.PeriodBasic
 import all OAI.NumberTheory.Transcendence.MixedTate.NumericalPeriods
+import all TailProof.Coefficients.Basic
+import all TailProof.Coefficients.Boundary
+import all TailProof.Coefficients.Decomposition
+import all TailProof.Coefficients.Final
+import all TailProof.Coefficients.Primes
+import all TailProof.Coefficients.Roots
+import all TailProof.Coefficients.Triangular
+import all TailProof.Deficit.Disjoint
+import all TailProof.Deficit.Growing
+import all TailProof.Deficit.Rank
+import all TailProof.Deficit.Schedule
+import all TailProof.Deficit.Sharp
+import all TailProof.Deficit.Split
+import all TailProof.Deficit.Stabilization
+import all TailProof.Deficit.Stable
+import all TailProof.Deficit.Total
+import all TailProof.Deficit.Triangular
+import all TailProof.Five.Final
+import all TailProof.Five.Pair
+import all TailProof.Five.Triple
+import all TailProof.Norm.Log
+import all TailProof.Norm.Root
+import all TailProof.Norm.Value
+import all TailProof.Optimal.Bound
+import all TailProof.Optimal.Compact
+import all TailProof.Optimal.Exact
+import all TailProof.Optimal.Finite
+import all TailProof.Optimal.Growing
+import all TailProof.Optimal.Matroid
+import all TailProof.Optimal.Protected
+import all TailProof.Optimal.Rank
+import all TailProof.Ordered.Basic
+import all TailProof.Ordered.Final
+import all TailProof.Ordered.Rays
+import all TailProof.Ordered.Select
+import all TailProof.Products.Comparisons
+import all TailProof.Protected.Examples
+import all TailProof.Protected.Matroid
 import Lean
 
 /-! Reconstruct the principal statements without importing the comparison module.
@@ -96,6 +134,174 @@ private def expectedLog : Prop :=
 private def expectedPeriod : Prop :=
   ∀ {z : ℂ}, Complex.exp z ∈ algebraicClosure ℚ ℂ → z ∈ Curves.periodField
 
+/- Reconstruct the extended assertions. The quantifiers in the threshold test
+place the choice of omissions before the threshold. -/
+private def expectedNorm : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (D : IntermediateField ℚ ℂ) [FiniteDimensional ℚ D] (x : D),
+    normVal p (x : ℂ) = (padicValRat p (Algebra.norm ℚ x) : ℚ) / Module.finrank ℚ D
+
+private def expectedRoot : Prop :=
+  ∀ (R : Set J) {N : ℕ}, 3 ≤ N →
+    ∀ {z : ℂ} {f : Polynomial ℤ}, Irreducible f → Polynomial.aeval (Complex.exp z) f = 0 →
+      f.leadingCoeff.natAbs < 6 * N - 1 → (f.coeff 0).natAbs < 6 * N - 1 → z ∈ logField R N
+
+private def expectedPrime : Prop :=
+  ∀ m : PositiveIndex, ∃ p : ℕ, p.Prime ∧ p ∣ (B m.val).natAbs ∧
+    (∀ j : PositiveIndex, j.val < m.val → ¬p ∣ (B j.val).natAbs) ∧
+    (m.val = 1 → p = 2) ∧ (m.val = 2 → p = 3) ∧
+    (3 ≤ m.val → p ∣ (cycloInt (6 * m.val)).natAbs ∧ ¬p ∣ 6 * m.val)
+
+private def expectedLogDifferences : Prop :=
+  ∀ (R : Set J) (C : IntermediateField k ℂ), C ≤ orbitField →
+    AlgebraicIndependent ↥(C ⊔ logField R 1)
+      (fun p : R × ℕ => (Y p.1.val p.2 : ℂ) - (Y p.1.val (p.2 + 1) : ℂ))
+
+private def expectedThresholds : Prop :=
+  ∀ R : Set J, ∃ exc : R → Option ℕ, ∀ N : ℕ, 1 ≤ N →
+    AlgebraicIndependent (mixedField R N) (orderedLogs R exc N) ∧
+    AlgebraicIndependent (logField R N) (orderedFamily R exc N)
+
+private def expectedFive : Prop :=
+  ∃ m : ℕ, (m = 1 ∨ m = 5) ∧
+    AlgebraicIndependent k ![(Real.pi : ℂ), (Real.log γ : ℂ), (Real.log 5 : ℂ),
+      (M m : ℂ), (Real.log (M m) : ℂ)] ∧
+    ∀ u z : ℂ, u ≠ 0 → IsIntegral ℤ u → IsIntegral ℤ u⁻¹ →
+      Complex.exp z = u * (M m : ℂ) →
+      AlgebraicIndependent k ![(Real.pi : ℂ), (Real.log γ : ℂ), (Real.log 5 : ℂ),
+        u * (M m : ℂ), z]
+
+private def expectedDeficit : Prop :=
+  ∀ (R : Finset J) (T : Finset ℕ), ∑ t ∈ T, timeDeficit k R t ≤ R.card
+
+private def expectedSharp : Prop :=
+  ∀ (R : Finset J) (T : Finset ℕ),
+    ∑ t ∈ T, timeDeficit k R t ≤
+      R.card - headRank (representativeField R) (fun d : R => fun r => (Y d.val r : ℂ))
+
+private def expectedGrowingDeficit : Prop :=
+  ∀ (R : Finset J) (h : R.Nonempty) (T : Finset ℕ),
+    ∑ t ∈ T, timeDeficit (logField R ((R.min' h).val * 5 ^ (t - 1))) R t ≤
+      R.card - headRank ↥(representativeField R ⊔ logField R 1)
+        (fun d : R => fun r => (Y d.val r : ℂ))
+
+private def expectedMinimum : Prop :=
+  ∀ (R : Set J) [Fintype R],
+    let H := orbitField ⊔ IntermediateField.adjoin k (algLogs : Set ℂ)
+    ∃ exc : R → Option ℕ,
+      (∀ N : ℕ, 1 ≤ N →
+        AlgebraicIndependent (mixedField R N) (orderedLogs R exc N) ∧
+        AlgebraicIndependent (logField R N) (orderedFamily R exc N)) ∧
+      (Finset.univ.filter (fun i => exc i ≠ none)).card = Fintype.card R -
+        (Algebra.trdeg H
+          (IntermediateField.adjoin H (Set.range (fun i : R => (Y i.val 0 : ℂ))))).toNat
+
+private def expectedNecessary : Prop :=
+  ∀ (R : Set J) [Fintype R] (K : IntermediateField k ℂ) {exc : R → Option ℕ},
+    AlgebraicIndependent ↥(K ⊔ logField R 1) (orderedLogs R exc 1) →
+    let H := K ⊔ IntermediateField.adjoin k (algLogs : Set ℂ)
+    Fintype.card R - (Algebra.trdeg H
+      (IntermediateField.adjoin H (Set.range (fun d : R => (Y d.val 0 : ℂ))))).toNat ≤
+        (Finset.univ.filter (fun d => exc d ≠ none)).card
+
+private def expectedOptimal : Prop :=
+  ∀ {I K L : Type} [Field K] [Field L] [Algebra K L] [Fintype I] (y : I → ℕ → L),
+    AlgebraicIndependent K (fun p : I × ℕ => y p.1 p.2 - y p.1 (p.2+1)) →
+    ∃ exc : I → Option ℕ, AlgebraicIndependent K
+      (fun p : {p : I × ℕ // exc p.1 ≠ some p.2} => y p.val.1 p.val.2) ∧
+      (Finset.univ.filter (fun d => exc d ≠ none)).card = Fintype.card I - headRank K y
+
+private def expectedProtect : Prop :=
+  ∀ {I L : Type} [Field L] (y : I → ℕ → L) (K : Type) [Field K] [Algebra K L]
+    (P : Set I), AlgebraicIndependent K (fun p : I × ℕ => y p.1 p.2 - y p.1 (p.2+1)) →
+    ((∃ exc : I → Option ℕ, (∀ i ∈ P, exc i = none) ∧ AlgebraicIndependent K
+      (fun p : {p : I × ℕ // exc p.1 ≠ some p.2} => y p.val.1 p.val.2)) ↔
+      ∀ A : Set I, A.Finite → (P ∩ A).ncard ≤ headRank K (fun d : A => y d.val))
+
+private def expectedStable : Prop :=
+  ∀ (R : Finset J) (C : IntermediateField k ℂ), C ≤ orbitField →
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ S : Finset (R × ℕ),
+      Algebra.trdeg ↥(C ⊔ logField R N)
+        (IntermediateField.adjoin ↥(C ⊔ logField R N) (rowLogs R '' (S : Set (R × ℕ)))) =
+        ((lateAt N S).card : Cardinal) + finalHeadRank R C (earlyRows N S)
+
+private def expectedStableProducts : Prop :=
+  ∀ R : Finset J, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ S : Finset (R × ℕ),
+    Algebra.trdeg (logField R N) (IntermediateField.adjoin (logField R N)
+      (Set.range (representatives R) ∪ rowLogs R '' (S : Set (R × ℕ)))) =
+      (R.card : Cardinal) + ((lateAt N S).card +
+        finalHeadRank R (representativeField R) (earlyRows N S))
+
+/- Expand all labels and both fields in the assertion for growing coefficients.
+The powers use natural subtraction, including at times zero and one. -/
+private theorem unfoldThresholds (R : Set J) :
+    ∃ exc : R → Option ℕ, ∀ N : ℕ, 1 ≤ N →
+      let P := {p : R × ℕ // exc p.1 ≠ some p.2 ∧ N ≤ p.1.val.val * 5 ^ (p.2 - 1)}
+      let y := fun p : P => (Real.log (M (p.val.1.val.val * 5 ^ p.val.2)) : ℂ)
+      let L := IntermediateField.adjoin k
+        (algLogs.subtype '' {z : algLogs | ∀ i : R × ℕ,
+          N ≤ i.1.val.val * 5 ^ i.2 →
+            normVal (factorPrime (rowFactor i)) (Complex.exp z) = 0})
+      AlgebraicIndependent ↥(orbitField ⊔ L) y ∧
+      AlgebraicIndependent L (Sum.elim (fun d : J => (M d.val : ℂ)) y) :=
+  orderedJoint R
+
+private theorem unfoldDeficit (R : Finset J) (T : Finset ℕ) :
+    ∑ t ∈ T, (2 * R.card - (Algebra.trdeg k
+      (IntermediateField.adjoin k (Set.range (Sum.elim
+        (fun d : R => (M (d.val.val * 5 ^ t) : ℂ))
+        (fun d : R => (Real.log (M (d.val.val * 5 ^ t)) : ℂ)))))).toNat) ≤ R.card :=
+  totalDeficit R T
+
+private theorem unfoldStable (R : Finset J) (C : IntermediateField k ℂ) (hC : C ≤ orbitField) :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ S : Finset (R × ℕ),
+      let U := C ⊔ IntermediateField.adjoin k {z : ℂ | Complex.exp z ∈ k}
+      let T := S.filter (fun p => 5 * N ≤ p.1.val.val * 5 ^ p.2)
+      let A := Prod.fst '' ((S : Set (R × ℕ)) \ (T : Set (R × ℕ)))
+      let H := C ⊔ logField R N
+      Algebra.trdeg H (IntermediateField.adjoin H
+        ((fun p : R × ℕ => (Y p.1.val p.2 : ℂ)) '' (S : Set (R × ℕ)))) =
+      (T.card : Cardinal) + Algebra.trdeg U
+        (IntermediateField.adjoin U ((fun i : R => (Y i.val 0 : ℂ)) '' A)) :=
+  stableRank R C hC
+
+private def expectedSingle : Prop :=
+  ∀ R : Set J, ∃ exc : R → Option ℕ, ∀ d : R, (exc d ≠ some 0 ∨ exc d ≠ some 1) ∧
+    ∀ r, exc d ≠ some r → AlgebraicIndependent (logField R (d.val.val * 5 ^ (r - 1)))
+      ![(X d.val r : ℂ), (Y d.val r : ℂ)]
+
+private def expectedProtectionMatroid : Prop :=
+  ∀ {I K L : Type} [Field K] [Field L] [Algebra K L] (y : I → ℕ → L) [Finite I],
+    AlgebraicIndependent K (fun p : I × ℕ => y p.1 p.2 - y p.1 (p.2 + 1)) →
+    ∃ M : Matroid I, M.E = Set.univ ∧
+      (∀ P : Set I, M.Indep P ↔ ∃ exc : I → Option ℕ, (∀ i ∈ P, exc i = none) ∧
+        AlgebraicIndependent K
+          (fun p : {p : I × ℕ // exc p.1 ≠ some p.2} => y p.val.1 p.val.2)) ∧
+      (∀ P : Set I, (M.eRk P).toNat = ⨅ A : {A : Set I // P ⊆ A},
+        headRank K (fun i : A.val => y i.val)) ∧
+      (M.eRk Set.univ).toNat = headRank K y
+
+private def expectedSeventeen : Prop :=
+  (Real.log 17 : ℂ) ∉ logField Set.univ 3
+
+example : expectedNorm := @normVal_eq
+example : expectedRoot := @root_mem_logField
+example : expectedPrime := @exists_factor_prime
+example : expectedLogDifferences := @sup_differences
+example : expectedThresholds := @orderedJoint
+example : expectedSingle := @singleRow
+example : expectedFive := @fiveIndependent
+example : expectedDeficit := @totalDeficit
+example : expectedSharp := @sharpDeficit
+example : expectedGrowingDeficit := @growingDeficit
+example : expectedMinimum := @orderedJointOptimal
+example : expectedNecessary := @orderedLogsLowerBound
+example : expectedOptimal := @optimalOmissions
+example : expectedProtect := @protectionCriterion
+example : expectedProtectionMatroid := @protectionMatroid
+example : expectedStable := @stableRank
+example : expectedStableProducts := @stableRankWithProducts
+example : expectedSeventeen := @log_seventeen_notMem
+
 example : expectedExplicit := TailsReview.joint_tails
 example : expectedStrong := joint
 example : expectedTimes := commonTimes
@@ -163,7 +369,8 @@ private theorem unfoldCondition (x : ℂ) (F : IntermediateField ℚ ℂ)
     simpa [f, norm_sub_rev] using he
 
 run_cmd do
-  for n in [``unfoldCondition, ``evenChain] do
+  for n in [``unfoldCondition, ``evenChain, ``unfoldThresholds, ``unfoldDeficit,
+      ``unfoldStable] do
     let axs ← collectAxioms n
     for a in axs do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
@@ -181,7 +388,25 @@ run_cmd do
       (``odd_exception_largest, ``expectedLargest),
       (``periodSeparation, ``expectedSeparation),
       (``MixedTate.algebraicIndependent_logarithms, ``expectedLog),
-      (``Curves.log_mem_periodField, ``expectedPeriod)] do
+      (``Curves.log_mem_periodField, ``expectedPeriod),
+      (``normVal_eq, ``expectedNorm),
+      (``root_mem_logField, ``expectedRoot),
+      (``exists_factor_prime, ``expectedPrime),
+      (``sup_differences, ``expectedLogDifferences),
+      (``orderedJoint, ``expectedThresholds),
+      (``singleRow, ``expectedSingle),
+      (``fiveIndependent, ``expectedFive),
+      (``totalDeficit, ``expectedDeficit),
+      (``sharpDeficit, ``expectedSharp),
+      (``growingDeficit, ``expectedGrowingDeficit),
+      (``orderedJointOptimal, ``expectedMinimum),
+      (``orderedLogsLowerBound, ``expectedNecessary),
+      (``optimalOmissions, ``expectedOptimal),
+      (``protectionCriterion, ``expectedProtect),
+      (``protectionMatroid, ``expectedProtectionMatroid),
+      (``stableRank, ``expectedStable),
+      (``stableRankWithProducts, ``expectedStableProducts),
+      (``log_seventeen_notMem, ``expectedSeventeen)] do
     let ci ← getConstInfo n
     let some expected := (← getConstInfo statement).value? | throwError "No type for {n}"
     let hasType ← Elab.Command.liftTermElabM do
@@ -219,7 +444,49 @@ run_cmd do
       (``productAI, [``productAI_rat]),
       (``productAI_finite, [``Products.norm_descent, ``Products.rank_deficiency, ``Products.auxiliary_limit]),
       (``commonTimes, [``joint, ``times]), (``oneOfTwo, [``joint, ``firstPair]),
-      (``finiteSupport, [``joint, ``support])] do
+      (``finiteSupport, [``joint, ``support]),
+      (``exp_Y_transcendental, [``productAI, ``X_eq_mul, ``scaleIndependent]),
+      (``orbitEntry_ne_zero, [``Products.factorPoly_point, ``a_pos]),
+      (``normVal_mul, [``normVal_eq]),
+      (``logVal_a, [``normVal_mul, ``normVal_unit, ``normVal_rat]),
+      (``root_mem_logField, [``logVal_root, ``normSupport_mem_logField]),
+      (``factorPrime_order, [``cyclo_order_divides_pm]),
+      (``exists_factor_prime, [``cyclo_prime_outside, ``cyclo_prime_first]),
+      (``logSpace_eq, [``Triangular.cut_eq, ``factorVal_zero, ``factorVal_pos]),
+      (``logSpace_exhaustive, [``factorPrime_lower, ``logVal_finite]),
+      (``independent_algLogs, [``periodSeparation, ``independent_over_disjoint, ``Curves.log_mem_periodField, ``MixedTate.algebraicIndependent_logarithms]),
+      (``logField_productAI, [``productAI, ``product_mem_field, ``periodSeparation]),
+      (``sup_differences, [``independent_algLogs, ``logSpace_compl]),
+      (``orderedEndpoints, [``orderedCuts]),
+      (``orderedCuts, [``finiteOrderedEndpoints]),
+      (``chooseOrderedProtected, [``orderedEndpoints, ``protectedVertices]),
+      (``orderedLogsProtected, [``chooseOrderedProtected, ``sup_differences, ``sup_logField_eq]),
+      (``orderedJointProtected, [``orderedLogsProtected, ``appendRepresentatives]),
+      (``orderedJoint, [``orderedJointProtected]),
+      (``singleRow, [``orderedJoint, ``pairAtCut]),
+      (``fiveIndependent, [``fiveOfPair, ``changePair, ``orderedFirstPair]),
+      (``totalDeficit, [``joint, ``totalDeficit_of_slices]),
+      (``sharpDeficit, [``deficitOver]),
+      (``growingDeficit, [``growingDeficitOver]),
+      (``growingDeficitAt, [``growingDeficitOver, ``headRank_eq_allLogs]),
+      (``growingDeficitOver, [``orderedLogsOptimal, ``totalDeficit_of_slices]),
+      (``optimalOmissions, [``optimalOmissionsProtecting, ``headBasis]),
+      (``maximumNullity, [``rectangleBound, ``optimalOmissions]),
+      (``protectionCriterion, [``rowNullity, ``simultaneousProtection]),
+      (``protectionMatroid, [``protectionCriterion, ``headRank_submodular, ``protectedMatroid_rk]),
+      (``orderedJointOptimal, [``orderedLogsOptimal, ``headRank_eq_allLogs, ``appendRepresentatives]),
+      (``orderedLogsLowerBound, [``omissionsLowerBound, ``headRank_eq_allLogs]),
+      (``stableRank, [``eventually_labelled_eq, ``late_differences, ``independentRightVertices, ``independentOverHeads, ``splitRank]),
+      (``stableRankWithProducts, [``stableRank, ``trdegAdjoin_union]),
+      (``orderedFirstPair, [``singleRow]),
+      (``fiveOfPair, [``threeIndependent]),
+      (``threeIndependent, [``MixedTate.algebraicIndependent_logarithms, ``threeLinearIndependent]),
+      (``optimalProtection, [``protectionMatroid]),
+      (``resampledDeficit, [``disjointDeficit, ``sampledDeficit]),
+      (``deficitFrequency, [``sharpDeficit]),
+      (``log_seventeen_notMem, [``late_differences, ``B_three]),
+      (``mixedField_three, [``mixedField_eq, ``rowFactor_eq_diff]),
+      (``log_sixteen_mem, [``smallLog_mem_logField])] do
     let some body := (← getConstInfo n).value? (allowOpaque := true)
       | throwError "No proof for {n}"
     for input in inputs do
