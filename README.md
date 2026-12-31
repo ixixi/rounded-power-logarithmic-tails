@@ -38,6 +38,8 @@ Sections 8 and 9 express the minimum number of omissions in terms of the rank of
 
 ## Lean entry points
 
+The Lean 4 proofs of Theorems 1.1 and 1.3 assume no unproved external theorem. The [companion library](#dependencies-and-checks) supplies proofs of separation and the logarithm theorem. The transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
 Use `import TailProof`. The [full map](checks/Claims.tsv) gives the TeX label, Lean declaration, source file and role of every named result. The main declarations are in the `TailProof` namespace.
 
 | Paper | Lean | Scope |
@@ -79,7 +81,7 @@ lake env lean checks/Verify.lean
 lake env lean checks/VerifyFinal.lean
 ~~~
 
-[`Verify.lean`](checks/Verify.lean) checks every declaration contributed by the library and the solution, including private and generated declarations. It traverses all dependencies for axioms and rejects anything outside `propext`, `Classical.choice` and `Quot.sound`. It also checks the declaration map against the imported modules, source paths and manuscript labels. [`VerifyFinal.lean`](checks/VerifyFinal.lean) independently specifies 33 statements, including the explicit product statement, the external inputs, the prime bounds, the simultaneous choices over growing fields, the five-number alternative, the minimum number of omissions, protection, deficits and stabilization. It checks the specialization of the perturbation-field definition in §2, the totient estimates in §4, and the expanded definitions of the thresholds, the deficit and the eventual rank. It also verifies 127 direct references in the proof terms, including the applications of separation and of the logarithm theorem.
+[`Verify.lean`](checks/Verify.lean) checks every declaration contributed by the library and the solution, including private and generated declarations. It rejects any dependency on an axiom outside the three listed above. It also checks the declaration map against the imported modules, source paths and manuscript labels. [`VerifyFinal.lean`](checks/VerifyFinal.lean) independently specifies 33 statements, including the explicit product statement, the external inputs, the prime bounds, the simultaneous choices over growing fields, the five-number alternative, the minimum number of omissions, protection, deficits and stabilization. It checks the specialization of the perturbation-field definition in §2, the totient estimates in §4, and the expanded definitions of the thresholds, the deficit and the eventual rank. It also verifies 127 direct references in the proof terms, including the applications of separation and of the logarithm theorem.
 
 ## Explicit comparison
 
