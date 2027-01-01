@@ -1,0 +1,32 @@
+name: WR-II r06 Palomar preflight
+run-name: WR-II r06 full check at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - palomar/r06
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: >-
+      github.repository == 'ixixi/rounded-power-logarithmic-tails' &&
+      github.ref == 'refs/heads/palomar/r06' &&
+      github.event_name == 'push' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha &&
+      (github.event.head_commit.message == 'WR-II r06 [palomar-full]' ||
+       github.event.head_commit.message == fromJSON('"WR-II r06 [palomar-full]\n"'))
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: p167a349ac01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

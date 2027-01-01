@@ -2,7 +2,19 @@ module
 
 public import Mathlib
 
-/-! Comparator specification only. The hole belongs exclusively to the Challenge. -/
+/-!
+# Joint independence of products and logarithmic tails
+
+For each positive d prime to five, keep the product M d. In the row
+of real logarithms of M (d · 5^r), starting at r = 0, omit at most
+one entry. One simultaneous choice of omissions makes all the retained
+products and logarithms algebraically independent over the algebraic
+numbers in ℂ. The two types of labels remain distinct.
+
+This is the joint assertion over the algebraic numbers in Theorem 1.1.
+The proof library also establishes
+convergence and strict positivity of the products at positive indices.
+-/
 
 public section
 

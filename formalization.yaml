@@ -2,49 +2,130 @@ version: v0.4
 project:
   name: Joint algebraic independence of rounded-power products and logarithmic tails
   description: >-
-    For products formed from normalized integer parts of powers of a quadratic unit,
-    the proof retains every representative product and all logarithmic tails except
-    at most one per row, with one choice working simultaneously across all rows.
-    The ordered choice works over a growing sequence of coefficient fields.
-  authors:
-    - Yuri Odagiri
+    Put γ = (3 + √5)/2. For each positive m, form M_m by multiplying
+    the ratios of the integer part of γ^(m·5^j) to γ^(m·5^j) for all
+    j ≥ 0. Keep M_d for every positive d prime to five. In the row of
+    real logarithms of M_(d·5^r) with r ≥ 0, we may omit at most one
+    term. There is one choice across all rows for which the retained
+    products and logarithms together are algebraically independent over
+    the algebraic numbers. This is the joint assertion compared here.
+    The library also proves independence of the retained logarithms
+    over larger coefficient fields, gives a simultaneous selection for
+    a growing sequence of fields and bounds the total loss of
+    transcendence degree for finite sets of rows.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
 classification:
   arxiv: [math.NT]
-  msc2020: ["11J85"]
+  msc2020: [11J85]
 sources:
   - title: Joint algebraic independence of rounded-power products and logarithmic tails
     authors: [YURI ODAGIRI]
     type: paper
+    id: https://hexagonmath.org/abs/2612.12917v1
+    location: Theorem 1.1, the joint indexed family over the algebraic numbers
     relationship: formalizes
-    location: "Theorem 1.1 in paper/main.pdf, joint independence over the algebraic numbers"
-    note: "The accompanying preprint and Lean proofs were developed together."
+    license: CC-BY-4.0
+    note: >-
+      The preprint and Lean proof were developed together. The PDF and
+      LaTeX source are archived at https://doi.org/10.5281/zenodo.25821001.
+      Hexagon lists the contributor under no-human-author-claimed. The
+      formalization project identifies the person responsible for this code.
+  - title: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.12916v1
+    location: Definition 2.2 and Theorem 5.2
+    relationship: background
+    note: >-
+      We show that the products belong to the perturbation field and use
+      its separation from the curve-period field. The Lean revision is
+      pinned separately in the manifest.
+  - title: A simple proof of Carmichael's theorem on primitive divisors
+    authors: [M. Yabuta]
+    type: paper
+    id: https://www.fq.math.ca/Scanned/39-5/yabuta.pdf
+    location: Lemma 4
+    relationship: adapts
+    note: Section 4 follows the lower bound argument for a cyclotomic factor in proving existence of a new prime divisor.
+  - title: A theorem on independence relations
+    authors: [R. Rado]
+    type: paper
+    id: https://doi.org/10.1093/qmath/os-13.1.83
+    relationship: background
+    note: The selection proof in Section 5 uses a direct exchange argument related to independent transversals.
+  - title: Algebraic independence by Mahler's method and S-unit equations
+    authors: [K. Nishioka]
+    type: paper
+    id: https://www.numdam.org/article/CM_1994__92_1_87_0.pdf
+    location: Section 4, Theorem 3(ii)
+    relationship: background
+    note: Section 3 compares the functional independence problem and gives a direct proof for these products.
+related_formalizations:
+  - id: https://github.com/ixixi/rounded-power-logarithmic-tails/tree/206425e4d8ef95e2b5048347291cc7ec2907c8b8
+    relationship: builds-on
+    note: This repository contains the substantive Lean development and the comparison theorem from the accompanying preprint.
+  - id: https://github.com/ixixi/relative-subspace-approximation/tree/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280
+    relationship: builds-on
+    note: The companion Lean library proves separation of the perturbation field from the field of curve periods.
+  - id: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean
+    relationship: builds-on
+    note: >-
+      The companion library supplies a Lean 4.35.0 port of the
+      curve-period subspace theorem and the results on logarithms of
+      algebraic numbers. We apply the latter to adjacent differences
+      of logarithmic tails, whose exponentials are algebraic.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: Mathlib supplies infinite products, the real logarithm, algebraic closure and algebraic independence.
 automation:
   methods:
     - method: agent
       framework: OpenAI Codex
-      models: ["GPT-6"]
-      tool_setup: "Lean 4.35.0, Lake and mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679"
+      tool_setup: Lean 4.35.0 with Lake and the pinned Mathlib and OrbitProof revisions.
+    - method: other
+      framework: External AI review
+      tool_setup: Review of earlier versions of the manuscript.
   notes: >-
-    OpenAI Codex developed the Lean proofs and assisted with the mathematical arguments
-    and the English manuscript.
+    YURI ODAGIRI directed the project. AI systems generated most of
+    the work. OpenAI Codex developed Lean proofs, prepared the
+    comparison and assisted with the mathematical arguments and the
+    English manuscript.
 review:
-  status: unchecked
-  notes: "The repository includes checks for the stated types, direct proof dependencies and transitive axioms."
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Codex agents reviewed the mathematical arguments, Lean proofs and
+    correspondence with the paper. The manuscript also received external
+    AI review. YURI ODAGIRI understands parts of the work.
+    Only AI agents reviewed the Lean code.
+fidelity:
+  divergences: >-
+    The comparison covers the joint assertion over the algebraic numbers
+    in Theorem 1.1. The same witness in TailProof.joint also gives
+    independence of the retained logarithms over the field generated
+    by the products and over the perturbation field. The library checks
+    those conclusions and the growing-field results separately.
+    The choice need not retain time zero in any specified row.
 alignment:
   statements:
-    - source: >-
-        One simultaneous choice of at most one logarithm to omit from each row,
-        with joint algebraic independence of all representatives and all surviving
-        logarithms over the algebraic numbers
+    - source: Theorem 1.1, joint independence
       lean: TailsReview.joint_tails
       module: TailsReview.Solution
       status: proved
+      note: >-
+        The function exc selects at most one time to omit per row.
+        The disjoint sum keeps all product labels distinct from all
+        retained logarithm labels. The real values are embedded in ℂ
+        and the coefficient field is the algebraic closure of ℚ in ℂ.
+        The library proves convergence and positivity at every positive index.
 status:
   scope: >-
-    The comparison concerns the explicit joint indexed family in Theorem 1.1.
-    Separate checks cover the growing fields, the five-number alternative,
-    optimal omissions, rank and deficit formulas and finite circuit support. The comparison specification is isolated from
-    the proof and the checks.
+    Comparator checks this one theorem. The counts concern its proof
+    and exclude the deliberate hole in TailsReview.Challenge.
+    The correspondence for the paper is in checks/Claims.tsv. Priority
+    beyond the comparisons in the paper is unknown.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
@@ -54,10 +135,3 @@ status:
       comparator_config: comparator.json
       sorry_count: 0
       axioms: [propext, Quot.sound, Classical.choice]
-related_formalizations:
-  - id: "https://github.com/ixixi/relative-subspace-approximation/tree/b9f4c05f2dde1e3bb515c48ed661be3f3c16e280"
-    relationship: builds-on
-    note: "The companion library proves separation of the perturbation field from the curve-period field."
-  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
-    relationship: builds-on
-    note: "The companion library supplies a port of the curve-period and logarithm results."
